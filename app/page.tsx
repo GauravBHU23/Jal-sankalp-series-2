@@ -12,6 +12,7 @@ const partners = [
   ["iit-bhu", "Indian Institute of Technology (BHU), Varanasi", 210, 48],
   ["bhu", "Banaras Hindu University", 65, 67],
   ["slcr", "Smart Laboratory on Clean Rivers", 166, 54],
+  ["series-emblem", "SLCR Knowledge Colloquium Series 2", 70, 70, "/series-emblem.png"],
 ] as const;
 
 const themes = [
@@ -57,9 +58,9 @@ export default function Home() {
             </svg>
           </div>
           <div className="container hero-partners partners" aria-label="Institutional partners">
-            {partners.map(([key, name, width, height]) => (
+            {partners.map(([key, name, width, height, source]) => (
               <span className="partner-logo" key={key}>
-                <Image src={`/partners/${key}.webp`} alt={name} width={width} height={height} />
+                <Image src={source ?? `/partners/${key}.webp`} alt={name} width={width} height={height} />
               </span>
             ))}
           </div>

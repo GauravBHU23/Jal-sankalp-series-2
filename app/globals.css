@@ -834,6 +834,8 @@ body { transition: background-color .25s ease, color .25s ease; }
 @media (max-width: 600px) {
   body { overflow-x: clip; }
   .container, .hero .container { width: calc(100% - 1.25rem); }
+  .countdown-wrap { width: calc(100% + 1.25rem); max-width: none; margin-inline: -.625rem; padding-inline: .625rem; }
+  .countdown { padding-inline: 0; border: 1px solid #7ec8b744; border-radius: 14px; }
   .section { padding-block: 2.35rem; }
   .section-heading { margin-bottom: 1.1rem; }
   .section h2 { font-size: clamp(1.75rem, 7vw, 2.3rem); }
@@ -851,10 +853,10 @@ body { transition: background-color .25s ease, color .25s ease; }
   .event-ribbon-grid { width: calc(100% - 1.25rem); }
   .countdown-wrap { padding-inline: .625rem; }
   .countdown { gap: .75rem; padding: 1.6rem .15rem; }
-  .countdown-clock { width: min(100%, 340px); gap: .5rem; }
-  .countdown-unit { min-height: 70px; }
-  .countdown-unit span { font-size: clamp(1.5rem, 7vw, 1.9rem); }
-  .countdown-unit small { font-size: .6rem; }
+  .countdown-clock { justify-self: stretch; width: 100%; max-width: none; margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32rem; }
+  .countdown-unit { min-height: 64px; padding: .5rem .1rem; }
+  .countdown-unit span { font-size: clamp(1.15rem, 6vw, 1.65rem); }
+  .countdown-unit small { font-size: clamp(.46rem, 2.35vw, .56rem); letter-spacing: .04em; white-space: nowrap; }
   .about { gap: 1rem; }
   .venue-card, .venue-map { border-radius: 12px; }
   .venue-info { padding: 1.1rem; }
@@ -888,8 +890,10 @@ body { transition: background-color .25s ease, color .25s ease; }
   .hero-details strong, .hero-details a { font-size: .76rem; }
   .hero-details small { font-size: .69rem; }
   .hero-supporters span { padding-inline: .48rem; font-size: .6rem; }
-  .countdown-clock { gap: .4rem; }
-  .countdown-unit { min-height: 64px; }
+  .countdown-clock { gap: .24rem; }
+  .countdown-unit { min-height: 60px; padding-inline: .04rem; }
+  .countdown-unit span { font-size: clamp(1.08rem, 5.8vw, 1.45rem); }
+  .countdown-unit small { font-size: .44rem; letter-spacing: 0; }
   .agenda-detail-line { grid-template-columns: minmax(62px, .34fr) minmax(0, 1fr); gap: .3rem; }
 }
 
