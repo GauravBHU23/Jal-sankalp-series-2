@@ -1,0 +1,108 @@
+export const event = {
+  series: "SLCR Knowledge Colloquium · Series 2",
+  theme: "Water Resource Management and Environmental Sustainability",
+  date: "03–04 December 2026",
+  start: "2026-12-03T09:00:00+05:30",
+  end: "2026-12-04T17:00:00+05:30",
+  venue: "Dev & Vardhana Lecture Hall Complex",
+  campus: "IIT (BHU), Varanasi",
+  registration: "https://forms.gle/MfKXasXbhE66E3kT9",
+  directions: "https://www.google.com/maps/search/?api=1&query=Dev%20%26%20Vardhana%20Lecture%20Hall%20Complex%2C%20IIT%20BHU%2C%20Varanasi",
+};
+
+export const speakers = [
+  ["jorg-rinklebe", "Prof. Jörg Rinklebe", "University of Wuppertal", "Germany"],
+  ["sidhharth-roy", "Prof. Sidhharth Roy", "Rutgers University", "USA"],
+  ["alon-shepon", "Prof. Alon Shepon", "Tel Aviv University", "Israel"],
+  ["jesper-pedersen", "Dr. Jesper Skov B. Pedersen", "Aarhus University", "Denmark"],
+  ["maliha-ashraf", "Dr. Maliha Ashraf", "King Faisal University", "Saudi Arabia"],
+  ["santosh-thampi", "Prof. Santosh G. Thampi", "NIT Calicut", "India"],
+  ["sb-dwivedi", "Prof. S. B. Dwivedi", "IIT (BHU), Varanasi", "India"],
+  ["v-srinivasan", "Prof. V. Srinivasan", "IIT Madras", "India"],
+  ["ysr-rao", "Dr. YSR Rao", "NIH Roorkee", "India"],
+  ["rs-singh", "Prof. R. S. Singh", "IIT (BHU), Varanasi", "India"],
+  ["purnendu-bose", "Prof. Purnendu Bose", "IIT Kanpur", "India"],
+  ["bhaskar-deka", "Prof. Bhaskar J. Deka", "IIT Roorkee", "India"],
+  ["akash-tiwari", "Dr. Akash Tiwari", "SLCR, IIT (BHU), Varanasi", "India"],
+  ["shushobhit-chaudhary", "Dr. Shushobhit Chaudhary", "IIT (ISM) Dhanbad", "India"],
+  ["swatantra-singh", "Prof. Swatantra Pratap Singh", "IIT Bombay", "India"],
+] as const;
+
+export const committee = [
+  { role: "Patrons", members: [
+    ["amit-patra", "Prof. Amit Patra", "Director, IIT (BHU), Varanasi"],
+    ["rajiv-mittal", "Shri Rajiv Kumar Mittal", "Director General, NMCG"],
+  ] },
+  { role: "Chairpersons", members: [
+    ["rajesh-kumar", "Prof. Rajesh Kumar", "Dean R&D, IIT (BHU)"],
+    ["nalin-srivastava", "Shri Nalin Kumar Srivastava", "Deputy Director General, NMCG"],
+  ] },
+  { role: "Co-Chairpersons", members: [
+    ["dheeraj-joshi", "Shri Dheeraj Joshi", "Director, NMCG"],
+    ["krishna-pathak", "Prof. Krishna Kant Pathak", "Head, Civil Engineering, IIT (BHU)"],
+  ] },
+  { role: "Convenor", members: [
+    ["anurag-ohri", "Prof. Anurag Ohri", "Professor, SLCR, IIT (BHU), Varanasi"],
+  ] },
+  { role: "Organizing Secretaries and Coordinators", members: [
+    ["rahul-singh", "Dr. Rahul Singh", "Assistant Professor"],
+    ["harsimran-kaur", "Dr. Harsimran Kaur", "Assistant Professor"],
+  ] },
+  { role: "Co-Convenors", members: [
+    ["shweta-singh", "Dr. Shweta Singh", "Assistant Professor"],
+    ["rajhans-negi", "Dr. Rajhans Negi", "Assistant Professor"],
+    ["shreyans-jain", "Dr. Shreyans Jain", "Associate Professor"],
+  ] },
+] as const;
+
+type Entry = readonly [time: string, title: string, byline?: string];
+type Group = { title: string; label: string; entries: readonly Entry[] };
+type ProgrammeItem = Group | { entry: Entry };
+
+export const programme: readonly { date: string; number: string; format: string; items: readonly ProgrammeItem[] }[] = [
+  {
+    date: "Thursday, 03 December", number: "Day 1", format: "Registration from 8:30 AM",
+    items: [
+      { entry: ["8:30–9:00 AM", "On-site registration"] },
+      { label: "Opening", title: "Inaugural session", entries: [
+        ["9:00–10:00 AM", "Opening remarks and addresses", "Director, Dean R&D and Head of Civil Engineering, IIT (BHU) · Dr. Harsimran Kaur, PI, SLCR · Prof. Purnendu Bose, IIT Kanpur (Guest of Honour)"],
+      ] },
+      { entry: ["10:00–10:30 AM", "High tea break"] },
+      { label: "Plenary", title: "Plenary session", entries: [
+        ["10:30–10:45 AM", "Address", "Shri Nalin Kumar Srivastava · Deputy Director General, NMCG"],
+        ["10:45–11:00 AM", "Way Forward", "Shri Dheeraj Joshi · Director, NMCG"],
+      ] },
+      { label: "Session I", title: "Remote Sensing and GIS Application and River–Aquifer Exchanges", entries: [
+        ["11:00–11:35 AM", "Bridging the Data Gap: Geoinformatics for Environmental Monitoring, Infrastructure Safety and Disaster Management", "Prof. Santosh G. Thampi · NIT Calicut"],
+        ["11:35 AM–12:10 PM", "Decision Support System for Water Resource Management", "Dr. Akash Tiwari · SLCR, IIT (BHU), Varanasi"],
+        ["12:10–12:45 PM", "Spatiotemporal Reliability and Hydrological Utility of Satellite-Based Rainfall Estimates", "Dr. Shushobhit Chaudhary · IIT (ISM) Dhanbad"],
+      ] },
+      { entry: ["12:45–2:30 PM", "Lunch break"] },
+      { label: "Session II", title: "Managed Aquifer Recharge and River–Aquifer Exchanges", entries: [
+        ["2:30–3:10 PM", "Managed aquifer recharge site identification constraints from walk-TEM and flow-TEM: A case study of Varuna basin", "Prof. S. B. Dwivedi · IIT (BHU), Varanasi"],
+        ["3:10–3:40 PM", "Managed Aquifer Recharge and River–Aquifer Exchanges", "Prof. V. Srinivasan · IIT Madras"],
+        ["3:40–4:15 PM", "Modeling Stream–Aquifer Interaction for RBF Well", "Dr. YSR Rao · NIH Roorkee"],
+      ] },
+      { entry: ["4:15–5:00 PM", "Panel discussion and closing remarks"] },
+    ],
+  },
+  {
+    date: "Friday, 04 December", number: "Day 2", format: "First session at 10:00 AM",
+    items: [
+      { label: "Session III", title: "Advanced Water Remediation Technologies", entries: [
+        ["10:00–10:35 AM", "Electroconductive Membranes: Redefining the Selectivity–Permeability Paradigm for Desalination and Wastewater Treatment", "Prof. Swatantra Pratap Singh · IIT Bombay"],
+        ["10:35–11:05 AM", "Augmenting COD-to-Sulfate ratio in tannery effluent concentrated via direct ultrafiltration: Process optimization and membrane performance evaluation", "Prof. Purnendu Bose · IIT Kanpur"],
+        ["11:05–11:40 AM", "Microbial Fuel Cell (MFC): Electricity Production along with Waste Management", "Prof. R. S. Singh · IIT (BHU), Varanasi"],
+        ["11:40 AM–12:15 PM", "Emerging Contaminants and Groundwater Sustainability: Rethinking the future of Water Security", "Dr. Maliha Ashraf · King Faisal University"],
+      ] },
+      { entry: ["12:30–1:45 PM", "Lunch break"] },
+      { label: "Session IV", title: "Water and Food Security", entries: [
+        ["2:00–2:35 PM", "Advanced and Sustainable Technologies for Pollution Control of Soil and Water", "Prof. Jörg Rinklebe · University of Wuppertal"],
+        ["2:35–3:10 PM", "Lecture title to be announced", "Dr. Jesper Skov B. Pedersen · Aarhus University"],
+        ["3:10–3:45 PM", "Imagining sustainable food system transitions", "Prof. Alon Shepon · Tel Aviv University"],
+        ["3:45–4:20 PM", "Preventing Lead (Pb) Contamination in Rural Water Systems in Low- and Middle-Income Countries: An Implementation Science Case Study from Ghana", "Prof. Sidhharth Roy · Rutgers University"],
+      ] },
+      { entry: ["4:20–5:00 PM", "Valedictory session", "Formal vote of thanks followed by group photographs"] },
+    ],
+  },
+];
