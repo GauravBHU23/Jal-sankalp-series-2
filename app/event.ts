@@ -4,10 +4,10 @@ export const event = {
   date: "03–04 December 2026",
   start: "2026-12-03T09:00:00+05:30",
   end: "2026-12-04T17:00:00+05:30",
-  venue: "Dev & Vardhana Lecture Hall Complex",
+  venue: "Dev & Vardhana Goswami Lecture Hall Complex",
   campus: "IIT (BHU), Varanasi",
   registration: "https://forms.gle/MfKXasXbhE66E3kT9",
-  directions: "https://www.google.com/maps/search/?api=1&query=Dev%20%26%20Vardhana%20Lecture%20Hall%20Complex%2C%20IIT%20BHU%2C%20Varanasi",
+  directions: "https://www.google.com/maps/search/?api=1&query=Dev%20%26%20Vardhana%20Goswami%20Lecture%20Hall%20Complex%2C%20IIT%20BHU%2C%20Varanasi",
 };
 
 export const speakers = [

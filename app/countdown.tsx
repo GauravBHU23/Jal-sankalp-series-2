@@ -40,7 +40,7 @@ export default function Countdown() {
           {units.map(({ label, divisor, cycle }) => {
             const amount = seconds === null ? null : Math.floor(seconds / divisor);
             const value = amount === null ? "–" : String(cycle ? amount % cycle : amount).padStart(2, "0");
-            return <div className="countdown-unit" key={label}><span>{value}</span><small>{label}</small></div>;
+            return <div className="countdown-unit" key={label}><span className="clock-value" key={value}>{value}</span><small>{label}</small></div>;
           })}
         </div>
       )}

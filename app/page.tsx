@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Countdown from "./countdown";
+import ScrollMotion from "./scroll-motion";
 import Schedule from "./schedule";
 import { committee, event, speakers } from "./event";
 
@@ -31,6 +32,7 @@ function RegistrationLink({ className = "button", children = "Register now" }: {
 export default function Home() {
   return (
     <>
+      <ScrollMotion />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="topbar">
         <div className="container nav">
@@ -44,23 +46,34 @@ export default function Home() {
           </nav>
           <RegistrationLink className="button button-nav" />
         </div>
+        <div className="reading-progress" aria-hidden="true" />
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="event-title">
-          <div className="hero-photo" aria-hidden="true" />
+          <div className="hero-ripples" aria-hidden="true"><span /><span /><span /></div>
           <div className="container hero-inner">
-            <p className="eyebrow hero-label"><span aria-hidden="true" /> {event.series}</p>
-            <h1 id="event-title">BHU–JAL <em>SANKALP</em></h1>
-            <p className="hero-event-type">International Symposium on</p>
-            <p className="hero-theme">Water Resource Management and<br className="desktop-break" /> Environmental Sustainability</p>
-            <div className="hero-details">
-              <div><span className="detail-label">When</span><strong>{event.date}</strong><small>Day 1 inauguration at 9:00 AM IST</small></div>
-              <div><span className="detail-label">Where</span><strong>{event.campus}</strong><small>{event.venue}</small></div>
+            <div className="hero-copy">
+              <p className="eyebrow hero-label"><span aria-hidden="true" /> {event.series}</p>
+              <h1 id="event-title"><span>BHU–JAL</span> <em>SANKALP</em></h1>
+              <div className="hero-topic">
+                <p className="hero-event-type">International Symposium on</p>
+                <p className="hero-theme">{event.theme}</p>
+              </div>
+              <div className="hero-details">
+                <div><span className="detail-label">When</span><strong>{event.date}</strong><small>Inauguration at 9:00 AM IST</small></div>
+                <div><span className="detail-label">Where</span><strong>{event.campus}</strong><small>{event.venue}</small></div>
+              </div>
+              <div className="hero-actions">
+                <RegistrationLink />
+                <a className="button button-outline" href="#programme">View programme</a>
+              </div>
             </div>
-            <div className="hero-actions">
-              <RegistrationLink />
-              <a className="button button-outline" href="#programme">View programme</a>
-            </div>
+            <figure className="hero-figure">
+              <div className="hero-photo">
+                <Image src="/iit-campus.webp" alt="Department of Electrical Engineering building on the IIT (BHU) campus" fill sizes="(max-width: 740px) 100vw, 48vw" preload />
+              </div>
+              <figcaption><span className="campus-pin" aria-hidden="true" /> IIT (BHU), Varanasi</figcaption>
+            </figure>
           </div>
         </section>
         <div className="container countdown-wrap"><Countdown /></div>
@@ -71,20 +84,20 @@ export default function Home() {
         </div>
 
         <section className="section container about" id="about">
-          <div className="about-intro">
+          <div className="about-intro" data-reveal>
             <p className="eyebrow">About the symposium</p>
             <h2>Water research for a sustainable future</h2>
             <p>The second SLCR Knowledge Colloquium brings researchers and practitioners to IIT (BHU), Varanasi for two days of lectures, plenary addresses and a panel discussion on water resource management and environmental sustainability.</p>
             <p className="organizer-note"><strong>Organized by</strong> the Department of Civil Engineering and the Smart Laboratory on Clean Rivers (SLCR), IIT (BHU), Varanasi.</p>
           </div>
           <div className="themes">
-            {themes.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
+            {themes.map(([title, description]) => <article key={title} data-reveal><h3>{title}</h3><p>{description}</p></article>)}
           </div>
         </section>
 
         <section className="section programme" id="programme">
           <div className="container">
-            <header className="section-heading">
+            <header className="section-heading" data-reveal>
               <p className="eyebrow">03–04 December 2026</p>
               <h2>Symposium programme</h2>
               <p>Explore the full schedule for both days. All times are in Indian Standard Time (IST).</p>
@@ -94,14 +107,14 @@ export default function Home() {
         </section>
 
         <section className="section container" id="speakers">
-          <header className="section-heading">
+          <header className="section-heading" data-reveal>
             <p className="eyebrow">International symposium</p>
             <h2>Invited speakers</h2>
             <p>Researchers and practitioners from six countries.</p>
           </header>
           <div className="speakers-grid">
             {speakers.map(([key, name, institution, country]) => (
-              <article className="speaker-card" key={key}>
+              <article className="speaker-card" key={key} data-reveal>
                 <div className={`speaker-photo portrait-${key}`}><Image src={`/people/${key}.webp`} alt="" width={400} height={333} /></div>
                 <div className="speaker-info"><p className="country">{country}</p><h3>{name}</h3><p>{institution}</p></div>
               </article>
@@ -111,9 +124,9 @@ export default function Home() {
 
         <section className="section committee" id="committee">
           <div className="container">
-            <header className="section-heading"><h2>Organizing committee</h2></header>
+            <header className="section-heading" data-reveal><h2>Organizing committee</h2></header>
             <div className="committee-grid">
-              {committee.map(({ role, members }) => <article className="committee-card" key={role}>
+              {committee.map(({ role, members }) => <article className="committee-card" key={role} data-reveal>
                 <h3>{role}</h3>
                 <ul>{members.map(([key, name, position]) => (
                   <li key={key}><Image src={`/people/${key}.webp`} alt="" width={56} height={56} /><div><strong>{name}</strong><p>{position}</p></div></li>
@@ -124,8 +137,10 @@ export default function Home() {
         </section>
 
         <section className="section container" id="venue">
-          <div className="venue-card">
-            <div className="venue-image" role="img" aria-label="Central Office on the Banaras Hindu University campus" />
+          <div className="venue-card" data-reveal>
+            <figure className="venue-photo">
+              <Image src="/lecture-hall.webp" alt="Entrance of the Dev & Vardhana Goswami Lecture Hall Complex" fill sizes="(max-width: 740px) 100vw, 44vw" />
+            </figure>
             <div className="venue-info">
               <p className="eyebrow">Venue & attendance</p>
               <h2>{event.venue}</h2>
@@ -135,10 +150,10 @@ export default function Home() {
             </div>
           </div>
           <div className="materials">
-            <h2>Event documents</h2>
+            <h2 data-reveal>Event documents</h2>
             <div className="materials-grid">
               {materials.map(([file, title, description]) => (
-                <a className="material-card" key={file} href={`/documents/${file}.pdf`} target="_blank" rel="noreferrer">
+                <a className="material-card" key={file} href={`/documents/${file}.pdf`} target="_blank" rel="noreferrer" data-reveal>
                   <span className="pdf-label" aria-hidden="true">PDF</span><span><strong>{title}</strong><small>{description}</small></span>
                 </a>
               ))}
@@ -147,7 +162,7 @@ export default function Home() {
         </section>
 
         <section className="registration" id="registration">
-          <div className="container registration-inner">
+          <div className="container registration-inner" data-reveal>
             <div><p className="eyebrow">03–04 December 2026 · Varanasi</p><h2>Register for BHU Jal Sankalp</h2></div>
             <RegistrationLink>Open registration form</RegistrationLink>
           </div>
@@ -159,8 +174,9 @@ export default function Home() {
             <strong>BHU Jal Sankalp · Series 2</strong>
             <p>Department of Civil Engineering &amp; SLCR, IIT (BHU), Varanasi</p>
             <p className="photo-credits">
-              <a href="https://commons.wikimedia.org/wiki/File:Varanasi_ghats_at_the_sunrise.JPG">Ganga photo by Ilya Mauter</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) ·{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Banaras_Hindu_University_Central_Office_(Registry)_with_BHU_Flag_atop_2.png">BHU photo by User4edits</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Resized and cropped for display.
+              <a href="https://commons.wikimedia.org/wiki/File:Dept_of_Electrical_Engineering_IIT-BHU.jpg">Campus photo by Kuber Patel, Rosehub</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ·{" "}
+              <a href="https://www.iitbhufoundation.org/a-new-era-of-learning-begins-iit-bhu-inaugurates-the-dev-vardhana-goswami-lecture-hall-complex/">Lecture hall photo from IIT (BHU) Foundation</a> ·{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Varanasi_ghats_at_the_sunrise.JPG">Ganga photo by Ilya Mauter</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Resized and cropped for display.
             </p>
           </div>
           <a href="#">Back to top</a>

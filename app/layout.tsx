@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { event } from "./event";
 import "./globals.css";
+import "./motion.css";
 
 export const metadata: Metadata = {
   title: "BHU Jal Sankalp · SLCR Knowledge Colloquium Series 2",
