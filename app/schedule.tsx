@@ -1,9 +1,53 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { programme } from "./event";
+import { programme, speakers } from "./event";
 
 type TimedEntry = readonly [time: string, title: string, byline?: string];
+
+const countryZones: Record<string, { timeZone: string; label: string }> = {
+  Germany: { timeZone: "Europe/Berlin", label: "Germany (CET)" },
+  USA: { timeZone: "America/New_York", label: "US Eastern (EST)" },
+  Israel: { timeZone: "Asia/Jerusalem", label: "Israel (UTC+2)" },
+  Denmark: { timeZone: "Europe/Copenhagen", label: "Denmark (CET)" },
+  "Saudi Arabia": { timeZone: "Asia/Riyadh", label: "Saudi Arabia (UTC+3)" },
+};
+
+function to24Hour(hour: number, meridiem: string) {
+  const normalized = hour % 12;
+  return meridiem.toUpperCase() === "PM" ? normalized + 12 : normalized;
+}
+
+function getCountryLocalTime(time: string, byline: string | undefined, dayIndex: number) {
+  if (!byline) return null;
+  const speaker = speakers.find(([, name]) => byline.startsWith(name));
+  const zone = speaker ? countryZones[speaker[3]] : undefined;
+  const match = time.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*[–-]\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+  if (!zone || !match) return null;
+
+  const startHour = to24Hour(Number(match[1]), match[3] || match[6] || "AM");
+  const startMinute = Number(match[2] || 0);
+  const endHour = to24Hour(Number(match[4]), match[6]);
+  const endMinute = Number(match[5] || 0);
+  const dayOfMonth = dayIndex === 0 ? 3 : 4;
+  const indiaToUtc = (hour: number, minute: number) => Date.UTC(2026, 11, dayOfMonth, hour, minute) - 330 * 60_000;
+  const format = new Intl.DateTimeFormat("en-US", { timeZone: zone.timeZone, hour: "numeric", minute: "2-digit" });
+
+  return {
+    label: zone.label,
+    range: `${format.format(new Date(indiaToUtc(startHour, startMinute)))}–${format.format(new Date(indiaToUtc(endHour, endMinute)))}`,
+  };
+}
+
+function AgendaTime({ time, byline, dayIndex }: { time: string; byline?: string; dayIndex: number }) {
+  const localTime = getCountryLocalTime(time, byline, dayIndex);
+  return (
+    <span className="agenda-time">
+      <span>{localTime ? `IST: ${time}` : time}</span>
+      {localTime && <small className="agenda-local-time">{localTime.label}: {localTime.range}</small>}
+    </span>
+  );
+}
 
 function groupEntriesByTime(entries: readonly TimedEntry[]) {
   const slots: { time: string; entries: TimedEntry[] }[] = [];
@@ -57,14 +101,14 @@ export default function Schedule() {
           {day.items.map((item) => {
             if ("entry" in item) {
               const [time, title, byline] = item.entry;
-              return <div className="agenda-row agenda-single" key={title}><span className="agenda-time">{time}</span><div><h3>{title}</h3>{byline && <p>{byline}</p>}</div></div>;
+              return <div className="agenda-row agenda-single" key={title}><AgendaTime time={time} byline={byline} dayIndex={index} /><div><h3>{title}</h3>{byline && <p>{byline}</p>}</div></div>;
             }
             return (
               <section className="agenda-group" key={item.label}>
                 <header><span>{item.label}</span><h3>{item.title}</h3></header>
                 {groupEntriesByTime(item.entries).map((slot, slotIndex) => slot.entries.length > 1 ? (
                   <div className="agenda-row agenda-shared-row" key={`${slot.time}-${slotIndex}`}>
-                    <span className="agenda-time">{slot.time}</span>
+                    <AgendaTime time={slot.time} byline={slot.entries[0][2]} dayIndex={index} />
                     <div className="agenda-detail-stack">
                       {slot.entries.map(([, title, byline], entryIndex) => (
                         <div className="agenda-detail-line" key={`${title}-${entryIndex}`}>
@@ -75,7 +119,7 @@ export default function Schedule() {
                   </div>
                 ) : (
                   <div className="agenda-row" key={`${slot.time}-${slotIndex}`}>
-                    <span className="agenda-time">{slot.time}</span>
+                    <AgendaTime time={slot.time} byline={slot.entries[0][2]} dayIndex={index} />
                     <div>{slot.entries[0][2] && <p className="agenda-byline">{slot.entries[0][2]}</p>}<p>{slot.entries[0][1]}</p></div>
                   </div>
                 ))}

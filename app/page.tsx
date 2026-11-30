@@ -39,7 +39,7 @@ export default function Home() {
       <header className="topbar">
         <div className="container nav">
           <a className="brand" href="#" aria-label="BHU Jal Sankalp home">
-            <span className="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 17c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 24c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 31c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="white" strokeWidth="2.2" strokeLinecap="round" /></svg></span>
+            <span className="brand-mark"><Image src="/series-emblem.png" alt="" width={40} height={40} /></span>
             <span>BHU Jal Sankalp <small>IIT (BHU) Varanasi · 2026</small></span>
           </a>
           <MobileMenu />
@@ -203,7 +203,7 @@ export default function Home() {
           <div className="footer-main">
             <div className="footer-about">
               <a className="footer-brand" href="#" aria-label="BHU Jal Sankalp, back to top">
-                <span className="footer-brandmark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 17c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 24c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 31c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="white" strokeWidth="2.2" strokeLinecap="round" /></svg></span>
+                <span className="footer-brandmark"><Image src="/series-emblem.png" alt="" width={40} height={40} /></span>
                 <span><strong>BHU Jal Sankalp</strong><small>SLCR Knowledge Colloquium · Series 2</small></span>
               </a>
             </div>
