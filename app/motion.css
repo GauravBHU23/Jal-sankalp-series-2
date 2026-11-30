@@ -35,7 +35,7 @@
     box-shadow: 0 12px 28px #12393c16;
   }
   .speaker-card:hover img, .venue-card:hover img { transform: scale(1.045); }
-  .hero .button:not(.button-outline):hover, .registration .button:hover {
+  .hero .button:not(.button-outline):hover, .venue-actions .button:not(.button-outline):hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 25px #d9f39835;
   }

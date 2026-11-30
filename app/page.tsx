@@ -60,8 +60,9 @@ export default function Home() {
                 <p className="hero-theme">{event.theme}</p>
               </div>
               <div className="hero-details">
-                <div><span className="detail-label">When</span><strong>{event.date}</strong><small>Inauguration at 9:00 AM IST</small></div>
-                <div><span className="detail-label">Where</span><strong>{event.campus}</strong><small>{event.venue}</small></div>
+                <div><span className="detail-label">Dates</span><strong>{event.date}</strong><small>Inauguration at 9:00 AM IST</small></div>
+                <div><span className="detail-label">Venue</span><a href="#venue">{event.venue}</a></div>
+                <div><span className="detail-label">Host</span><strong>{event.campus}</strong></div>
               </div>
               <div className="hero-actions">
                 <RegistrationLink />
@@ -137,17 +138,33 @@ export default function Home() {
         </section>
 
         <section className="section container" id="venue">
-          <div className="venue-card" data-reveal>
-            <figure className="venue-photo">
-              <Image src="/lecture-hall.webp" alt="Entrance of the Dev & Vardhana Goswami Lecture Hall Complex" fill sizes="(max-width: 740px) 100vw, 44vw" />
+          <header className="section-heading" data-reveal>
+            <p className="eyebrow">03–04 December 2026</p>
+            <h2>Venue &amp; directions</h2>
+          </header>
+          <div className="venue-layout">
+            <article className="venue-card" data-reveal>
+              <figure className="venue-photo">
+                <Image src="/lecture-hall.webp" alt="Entrance of the Dev & Vardhana Goswami Lecture Hall Complex" fill sizes="(max-width: 740px) 100vw, 42vw" />
+              </figure>
+              <div className="venue-info">
+                <h3>{event.venue}</h3>
+                <address>IIT (BHU) campus, Varanasi, Uttar Pradesh, India</address>
+                <p><strong>Day 1</strong> · Check-in at 8:30 AM, inauguration at 9:00 AM<br /><strong>Day 2</strong> · First session at 10:00 AM<br /><small>All times IST.</small></p>
+                <div className="venue-actions" id="registration">
+                  <a className="button" href={event.directions} target="_blank" rel="noreferrer">Open in Google Maps</a>
+                  <RegistrationLink className="button button-outline">Register for the symposium</RegistrationLink>
+                </div>
+              </div>
+            </article>
+            <figure className="venue-map" aria-labelledby="venue-map-caption" data-reveal>
+              <figcaption id="venue-map-caption">
+                <div><strong>Campus map</strong><span>Lecture Theatre pin · IIT (BHU)</span></div>
+                <a href={event.directions} target="_blank" rel="noreferrer">View exact pin</a>
+              </figcaption>
+              <iframe src={event.mapEmbed} title="Google Maps pin for the Dev & Vardhana Goswami Lecture Hall Complex"
+                loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
             </figure>
-            <div className="venue-info">
-              <p className="eyebrow">Venue & attendance</p>
-              <h2>{event.venue}</h2>
-              <p>{event.campus} · Uttar Pradesh, India</p>
-              <p><strong>Day 1:</strong> On-site check-in at 8:30 AM, inauguration at 9:00 AM.<br /><strong>Day 2:</strong> First session starts at 10:00 AM. All times IST.</p>
-              <a className="button button-outline" href={event.directions} target="_blank" rel="noreferrer">Get directions</a>
-            </div>
           </div>
           <div className="materials">
             <h2 data-reveal>Event documents</h2>
@@ -161,12 +178,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="registration" id="registration">
-          <div className="container registration-inner" data-reveal>
-            <div><p className="eyebrow">03–04 December 2026 · Varanasi</p><h2>Register for BHU Jal Sankalp</h2></div>
-            <RegistrationLink>Open registration form</RegistrationLink>
-          </div>
-        </section>
       </main>
       <footer className="footer">
         <div className="container footer-inner">
@@ -175,8 +186,7 @@ export default function Home() {
             <p>Department of Civil Engineering &amp; SLCR, IIT (BHU), Varanasi</p>
             <p className="photo-credits">
               <a href="https://commons.wikimedia.org/wiki/File:Dept_of_Electrical_Engineering_IIT-BHU.jpg">Campus photo by Kuber Patel, Rosehub</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ·{" "}
-              <a href="https://www.iitbhufoundation.org/a-new-era-of-learning-begins-iit-bhu-inaugurates-the-dev-vardhana-goswami-lecture-hall-complex/">Lecture hall photo from IIT (BHU) Foundation</a> ·{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Varanasi_ghats_at_the_sunrise.JPG">Ganga photo by Ilya Mauter</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Resized and cropped for display.
+              <a href="https://www.iitbhufoundation.org/a-new-era-of-learning-begins-iit-bhu-inaugurates-the-dev-vardhana-goswami-lecture-hall-complex/">Lecture hall photo from IIT (BHU) Foundation</a>. Resized and cropped for display.
             </p>
           </div>
           <a href="#">Back to top</a>

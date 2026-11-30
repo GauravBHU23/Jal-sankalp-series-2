@@ -7,7 +7,8 @@ export const event = {
   venue: "Dev & Vardhana Goswami Lecture Hall Complex",
   campus: "IIT (BHU), Varanasi",
   registration: "https://forms.gle/MfKXasXbhE66E3kT9",
-  directions: "https://www.google.com/maps/search/?api=1&query=Dev%20%26%20Vardhana%20Goswami%20Lecture%20Hall%20Complex%2C%20IIT%20BHU%2C%20Varanasi",
+  directions: "https://maps.app.goo.gl/ikzt8LEXxaucRL5z7",
+  mapEmbed: "https://maps.google.com/maps?q=25.2582455%2C82.9935694&z=18&output=embed",
 };
 
 export const speakers = [
