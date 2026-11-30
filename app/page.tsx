@@ -2,6 +2,8 @@ import Image from "next/image";
 import Countdown from "./countdown";
 import ScrollMotion from "./scroll-motion";
 import Schedule from "./schedule";
+import ThemeToggle from "./theme-toggle";
+import MobileMenu from "./mobile-menu";
 import { committee, event, speakers } from "./event";
 
 const partners = [
@@ -37,22 +39,35 @@ export default function Home() {
       <header className="topbar">
         <div className="container nav">
           <a className="brand" href="#" aria-label="BHU Jal Sankalp home">
-            <span className="brand-mark"><Image src="/partners/slcr.webp" alt="" width={42} height={22} priority /></span>
-            <span>BHU Jal Sankalp <small>SLCR Knowledge Colloquium</small></span>
+            <span className="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 17c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 24c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 31c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="white" strokeWidth="2.2" strokeLinecap="round" /></svg></span>
+            <span>BHU Jal Sankalp <small>IIT (BHU) Varanasi · 2026</small></span>
           </a>
-          <nav aria-label="Main navigation">
-            <a href="#about">About</a><a href="#programme">Programme</a>
-            <a href="#speakers">Speakers</a><a href="#venue">Venue</a>
-          </nav>
-          <RegistrationLink className="button button-nav" />
+          <MobileMenu />
+          <div className="nav-controls"><ThemeToggle /><RegistrationLink className="button button-nav" /></div>
         </div>
         <div className="reading-progress" aria-hidden="true" />
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="event-title">
-          <div className="hero-ripples" aria-hidden="true"><span /><span /><span /></div>
+          <div className="hero-ripples" aria-hidden="true" />
+          <div className="water-currents" aria-hidden="true">
+            <svg viewBox="0 0 1600 420" preserveAspectRatio="none">
+              <path className="current-stream stream-one" d="M-100 205 C130 130 280 275 505 207 S820 142 1000 215 S1330 290 1710 176" />
+              <path className="current-stream stream-three" d="M-100 332 C150 260 315 398 560 330 S880 264 1060 345 S1375 408 1710 302" />
+            </svg>
+          </div>
+          <div className="container hero-partners partners" aria-label="Institutional partners">
+            {partners.map(([key, name, width, height]) => (
+              <span className="partner-logo" key={key}>
+                <Image src={`/partners/${key}.webp`} alt={name} width={width} height={height} />
+              </span>
+            ))}
+          </div>
           <div className="container hero-inner">
             <div className="hero-copy">
+              <div className="hero-supporters" aria-label="Supported by the event partners">
+                <span>NMCG · National Mission for Clean Ganga</span><i /><span>Embassy of Denmark</span><i /><span>SLCR · Smart Laboratory on Clean Rivers</span>
+              </div>
               <p className="eyebrow hero-label"><span aria-hidden="true" /> {event.series}</p>
               <h1 id="event-title"><span>BHU–JAL</span> <em>SANKALP</em></h1>
               <div className="hero-topic">
@@ -71,24 +86,26 @@ export default function Home() {
             </div>
             <figure className="hero-figure">
               <div className="hero-photo">
-                <Image src="/iit-campus.webp" alt="Department of Electrical Engineering building on the IIT (BHU) campus" fill sizes="(max-width: 740px) 100vw, 48vw" preload />
+                <Image src="/series-emblem.png" alt="SLCR Knowledge Colloquium Series 2 emblem for the symposium on water resource management" fill sizes="(max-width: 740px) 80vw, 38vw" priority />
               </div>
-              <figcaption><span className="campus-pin" aria-hidden="true" /> IIT (BHU), Varanasi</figcaption>
             </figure>
           </div>
         </section>
+        <section className="event-ribbon" aria-label="Symposium at a glance">
+          <div className="container event-ribbon-grid">
+            <div><strong>02</strong><span>Days of exchange</span></div>
+            <div><strong>15</strong><span>Invited speakers</span></div>
+            <div><strong>04</strong><span>Research themes</span></div>
+            <div><strong>06</strong><span>Countries represented</span></div>
+          </div>
+        </section>
         <div className="container countdown-wrap"><Countdown /></div>
-        <div className="container partners" aria-label="Institutional logos">
-          {partners.map(([key, name, width, height]) => (
-            <Image key={key} src={`/partners/${key}.webp`} alt={name} width={width} height={height} />
-          ))}
-        </div>
 
         <section className="section container about" id="about">
           <div className="about-intro" data-reveal>
             <p className="eyebrow">About the symposium</p>
             <h2>Water research for a sustainable future</h2>
-            <p>The second SLCR Knowledge Colloquium brings researchers and practitioners to IIT (BHU), Varanasi for two days of lectures, plenary addresses and a panel discussion on water resource management and environmental sustainability.</p>
+            <p>The second SLCR Knowledge Colloquium brings researchers and practitioners to IIT (BHU), Varanasi, for two days of lectures, plenary addresses and a panel discussion on water resource management and environmental sustainability.</p>
             <p className="organizer-note"><strong>Organized by</strong> the Department of Civil Engineering and the Smart Laboratory on Clean Rivers (SLCR), IIT (BHU), Varanasi.</p>
           </div>
           <div className="themes">
@@ -145,12 +162,12 @@ export default function Home() {
           <div className="venue-layout">
             <article className="venue-card" data-reveal>
               <figure className="venue-photo">
-                <Image src="/lecture-hall.webp" alt="Entrance of the Dev & Vardhana Goswami Lecture Hall Complex" fill sizes="(max-width: 740px) 100vw, 42vw" />
+                <Image src="/lecture-hall.webp" alt="Entrance of the Dev & Vardhana Lecture Hall Complex" fill sizes="(max-width: 740px) 100vw, 42vw" />
               </figure>
               <div className="venue-info">
                 <h3>{event.venue}</h3>
                 <address>IIT (BHU) campus, Varanasi, Uttar Pradesh, India</address>
-                <p><strong>Day 1</strong> · Check-in at 8:30 AM, inauguration at 9:00 AM<br /><strong>Day 2</strong> · First session at 10:00 AM<br /><small>All times IST.</small></p>
+                <p><strong>Day 1</strong> · Check-in at 8:30 AM, inauguration at 9:00 AM<br /><strong>Day 2</strong> · First session at 9:30 AM<br /><small>All times IST.</small></p>
                 <div className="venue-actions" id="registration">
                   <a className="button" href={event.directions} target="_blank" rel="noreferrer">Open in Google Maps</a>
                   <RegistrationLink className="button button-outline">Register for the symposium</RegistrationLink>
@@ -159,14 +176,19 @@ export default function Home() {
             </article>
             <figure className="venue-map" aria-labelledby="venue-map-caption" data-reveal>
               <figcaption id="venue-map-caption">
-                <div><strong>Campus map</strong><span>Lecture Theatre pin · IIT (BHU)</span></div>
-                <a href={event.directions} target="_blank" rel="noreferrer">View exact pin</a>
+                <div><strong>Dev & Vardhana Lecture Hall Complex</strong><span>Lecture Theatre pin · IIT (BHU), Varanasi</span></div>
+                <a className="map-pin-button" href={event.directions} target="_blank" rel="noreferrer">View exact pin</a>
               </figcaption>
-              <iframe src={event.mapEmbed} title="Google Maps pin for the Dev & Vardhana Goswami Lecture Hall Complex"
-                loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+              <div className="map-frame">
+                <iframe src={event.mapEmbed} title="Google Maps pin for the Dev & Vardhana Lecture Hall Complex"
+                  loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                <a className="map-overlay-button" href={event.directions} target="_blank" rel="noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  Open in Google Maps <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </figure>
-          </div>
-          <div className="materials">
+          </div>          <div className="materials">
             <h2 data-reveal>Event documents</h2>
             <div className="materials-grid">
               {materials.map(([file, title, description]) => (
@@ -180,16 +202,38 @@ export default function Home() {
 
       </main>
       <footer className="footer">
-        <div className="container footer-inner">
-          <div>
-            <strong>BHU Jal Sankalp · Series 2</strong>
-            <p>Department of Civil Engineering &amp; SLCR, IIT (BHU), Varanasi</p>
-            <p className="photo-credits">
-              <a href="https://commons.wikimedia.org/wiki/File:Dept_of_Electrical_Engineering_IIT-BHU.jpg">Campus photo by Kuber Patel, Rosehub</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) ·{" "}
-              <a href="https://www.iitbhufoundation.org/a-new-era-of-learning-begins-iit-bhu-inaugurates-the-dev-vardhana-goswami-lecture-hall-complex/">Lecture hall photo from IIT (BHU) Foundation</a>. Resized and cropped for display.
-            </p>
+        <div className="container">
+          <div className="footer-main">
+            <div className="footer-about">
+              <a className="footer-brand" href="#" aria-label="BHU Jal Sankalp, back to top">
+                <span className="footer-brandmark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 17c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 24c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4M8 31c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="white" strokeWidth="2.2" strokeLinecap="round" /></svg></span>
+                <span><strong>BHU Jal Sankalp</strong><small>SLCR Knowledge Colloquium · Series 2</small></span>
+              </a>
+            </div>
+            <nav className="footer-links" aria-label="Footer navigation">
+              <h2>Programme</h2>
+              <a href="#about">About</a>
+              <a href="#programme">Schedule</a>
+              <a href="#speakers">Speakers</a>
+            </nav>
+            <nav className="footer-links" aria-label="Attendance links">
+              <h2>Attend</h2>
+              <RegistrationLink className="footer-text-link">Register</RegistrationLink>
+              <a href="#venue">Venue &amp; contact</a>
+              <a href="#venue">Event documents</a>
+            </nav>
+            <div className="footer-links footer-supporters">
+              <h2>Supported by</h2>
+              <span>National Mission for Clean Ganga (NMCG)</span>
+              <span>Embassy of Denmark</span>
+              <span>Smart Laboratory on Clean Rivers (SLCR)</span>
+            </div>
           </div>
-          <a href="#">Back to top</a>
+          <div className="footer-bottom">
+            <p>&copy; 2026 Department of Civil Engineering, IIT (BHU), Varanasi.</p>
+            <p>{event.date} &middot; {event.campus}</p>
+            <p className="footer-credit">Designed and developed by <strong>Gaurav Kumar</strong></p>
+          </div>
         </div>
       </footer>
     </>

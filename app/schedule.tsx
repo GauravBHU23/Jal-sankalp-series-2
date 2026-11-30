@@ -3,6 +3,18 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { programme } from "./event";
 
+type TimedEntry = readonly [time: string, title: string, byline?: string];
+
+function groupEntriesByTime(entries: readonly TimedEntry[]) {
+  const slots: { time: string; entries: TimedEntry[] }[] = [];
+  for (const entry of entries) {
+    const last = slots[slots.length - 1];
+    if (last?.time === entry[0]) last.entries.push(entry);
+    else slots.push({ time: entry[0], entries: [entry] });
+  }
+  return slots;
+}
+
 export default function Schedule() {
   const [activeDay, setActiveDay] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -36,7 +48,7 @@ export default function Schedule() {
             </button>
           ))}
         </div>
-        <a className="text-link" href="/documents/programme.pdf" target="_blank" rel="noreferrer">Open programme PDF</a>
+        <a className="button button-outline programme-pdf" href="/documents/programme.pdf" target="_blank" rel="noreferrer">Open programme PDF</a>
       </div>
 
       {programme.map((day, index) => (
@@ -50,10 +62,21 @@ export default function Schedule() {
             return (
               <section className="agenda-group" key={item.label}>
                 <header><span>{item.label}</span><h3>{item.title}</h3></header>
-                {item.entries.map(([time, title, byline]) => (
-                  <div className="agenda-row" key={time}>
-                    <span className="agenda-time">{time}</span>
-                    <div>{byline && <p className="agenda-byline">{byline}</p>}<p>{title}</p></div>
+                {groupEntriesByTime(item.entries).map((slot, slotIndex) => slot.entries.length > 1 ? (
+                  <div className="agenda-row agenda-shared-row" key={`${slot.time}-${slotIndex}`}>
+                    <span className="agenda-time">{slot.time}</span>
+                    <div className="agenda-detail-stack">
+                      {slot.entries.map(([, title, byline], entryIndex) => (
+                        <div className="agenda-detail-line" key={`${title}-${entryIndex}`}>
+                          <strong>{title}</strong><span>{byline}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="agenda-row" key={`${slot.time}-${slotIndex}`}>
+                    <span className="agenda-time">{slot.time}</span>
+                    <div>{slot.entries[0][2] && <p className="agenda-byline">{slot.entries[0][2]}</p>}<p>{slot.entries[0][1]}</p></div>
                   </div>
                 ))}
               </section>

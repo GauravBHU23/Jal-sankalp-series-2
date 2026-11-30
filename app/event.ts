@@ -4,11 +4,11 @@ export const event = {
   date: "03–04 December 2026",
   start: "2026-12-03T09:00:00+05:30",
   end: "2026-12-04T17:00:00+05:30",
-  venue: "Dev & Vardhana Goswami Lecture Hall Complex",
+  venue: "Dev & Vardhana Lecture Hall Complex",
   campus: "IIT (BHU), Varanasi",
   registration: "https://forms.gle/MfKXasXbhE66E3kT9",
-  directions: "https://maps.app.goo.gl/ikzt8LEXxaucRL5z7",
-  mapEmbed: "https://maps.google.com/maps?q=25.2582455%2C82.9935694&z=18&output=embed",
+  directions: "https://www.google.com/maps/search/?api=1&query=Lecture+Theatre%2C+Dev+%26+Vardhana+Goswami+Lecture+Hall+Complex%2C+IIT+%28BHU%29+Varanasi&query_place_id=ChIJSyrB3X8xjjkRT6WzqW-C7c0",
+  mapEmbed: "https://www.google.com/maps?hl=en&output=embed&q=25.25818032213453%2C82.99354042922239&z=18",
 };
 
 export const speakers = [
@@ -30,29 +30,29 @@ export const speakers = [
 ] as const;
 
 export const committee = [
-  { role: "Patrons", members: [
+  { role: "Patron", members: [
     ["amit-patra", "Prof. Amit Patra", "Director, IIT (BHU), Varanasi"],
-    ["rajiv-mittal", "Shri Rajiv Kumar Mittal", "Director General, NMCG"],
+    ["rajiv-mittal", "Shree Rajiv Kumar Mittal", "Director General, NMCG"],
   ] },
-  { role: "Chairpersons", members: [
-    ["rajesh-kumar", "Prof. Rajesh Kumar", "Dean R&D, IIT (BHU)"],
-    ["nalin-srivastava", "Shri Nalin Kumar Srivastava", "Deputy Director General, NMCG"],
+  { role: "Chairperson", members: [
+    ["rajesh-kumar", "Prof. Rajesh Kumar", "Dean R&D, IIT (BHU), Varanasi"],
+    ["nalin-srivastava", "Shree Nalin Kumar Srivastava", "Deputy Director General, NMCG"],
   ] },
-  { role: "Co-Chairpersons", members: [
-    ["dheeraj-joshi", "Shri Dheeraj Joshi", "Director, NMCG"],
-    ["krishna-pathak", "Prof. Krishna Kant Pathak", "Head, Civil Engineering, IIT (BHU)"],
+  { role: "Co-Chairperson", members: [
+    ["dheeraj-joshi", "Shree Dheeraj Joshi", "Director, NMCG"],
+    ["krishna-pathak", "Prof. Krishna Kant Pathak", "Head, Dept. of Civil Engineering, IIT (BHU)"],
   ] },
   { role: "Convenor", members: [
-    ["anurag-ohri", "Prof. Anurag Ohri", "Professor, SLCR, IIT (BHU), Varanasi"],
+    ["anurag-ohri", "Prof. Anurag Ohri", "Professor, Civil Engineering, SLCR, IIT (BHU)"],
   ] },
-  { role: "Organizing Secretaries and Coordinators", members: [
-    ["rahul-singh", "Dr. Rahul Singh", "Assistant Professor"],
-    ["harsimran-kaur", "Dr. Harsimran Kaur", "Assistant Professor"],
+  { role: "Organizing Secretary and Co-Ordinator", members: [
+    ["rahul-singh", "Dr. Rahul Singh", "Assistant Professor, Civil Engineering, IIT (BHU)"],
+    ["harsimran-kaur", "Dr. Harsimran Kaur", "Assistant Professor, Civil Engineering, IIT (BHU)"],
   ] },
-  { role: "Co-Convenors", members: [
-    ["shweta-singh", "Dr. Shweta Singh", "Assistant Professor"],
-    ["rajhans-negi", "Dr. Rajhans Negi", "Assistant Professor"],
-    ["shreyans-jain", "Dr. Shreyans Jain", "Associate Professor"],
+  { role: "Co-Convenor", members: [
+    ["shweta-singh", "Dr. Shweta Singh", "Assistant Professor, Civil Engineering, IIT (BHU)"],
+    ["rajhans-negi", "Dr. Rajhans Negi", "Assistant Professor, Civil Engineering, IIT (BHU)"],
+    ["shreyans-jain", "Dr. Shreyans Jain", "Associate Professor, Civil Engineering, IIT (BHU)"],
   ] },
 ] as const;
 
@@ -66,7 +66,11 @@ export const programme: readonly { date: string; number: string; format: string;
     items: [
       { entry: ["8:30–9:00 AM", "On-site registration"] },
       { label: "Opening", title: "Inaugural session", entries: [
-        ["9:00–10:00 AM", "Opening remarks and addresses", "Director, Dean R&D and Head of Civil Engineering, IIT (BHU) · Dr. Harsimran Kaur, PI, SLCR · Prof. Purnendu Bose, IIT Kanpur (Guest of Honour)"],
+        ["9:00–10:00 AM", "Opening Remark", "Honorable Director, IIT (BHU) Varanasi"],
+        ["9:00–10:00 AM", "Address By", "Dean R&D, IIT (BHU)"],
+        ["9:00–10:00 AM", "Address By", "Head, Dept. of Civil Engineering, IIT (BHU)"],
+        ["9:00–10:00 AM", "Address By", "Dr. Harsimran Kaur, PI, SLCR, IIT (BHU) Varanasi"],
+        ["9:00–10:00 AM", "Address By", "Prof. Purnendu Bose, IIT Kanpur (Guest of Honour)"],
       ] },
       { entry: ["10:00–10:30 AM", "High tea break"] },
       { label: "Plenary", title: "Plenary session", entries: [
@@ -88,13 +92,14 @@ export const programme: readonly { date: string; number: string; format: string;
     ],
   },
   {
-    date: "Friday, 04 December", number: "Day 2", format: "First session at 10:00 AM",
+    date: "Friday, 04 December", number: "Day 2", format: "First session at 9:30 AM",
     items: [
       { label: "Session III", title: "Advanced Water Remediation Technologies", entries: [
-        ["10:00–10:35 AM", "Electroconductive Membranes: Redefining the Selectivity–Permeability Paradigm for Desalination and Wastewater Treatment", "Prof. Swatantra Pratap Singh · IIT Bombay"],
-        ["10:35–11:05 AM", "Augmenting COD-to-Sulfate ratio in tannery effluent concentrated via direct ultrafiltration: Process optimization and membrane performance evaluation", "Prof. Purnendu Bose · IIT Kanpur"],
-        ["11:05–11:40 AM", "Microbial Fuel Cell (MFC): Electricity Production along with Waste Management", "Prof. R. S. Singh · IIT (BHU), Varanasi"],
-        ["11:40 AM–12:15 PM", "Emerging Contaminants and Groundwater Sustainability: Rethinking the future of Water Security", "Dr. Maliha Ashraf · King Faisal University"],
+        ["9:30–10:05 AM", "Electroconductive Membranes: Redefining the Selectivity–Permeability Paradigm for Desalination and Wastewater Treatment", "Prof. Swatantra Pratap Singh · IIT Bombay"],
+        ["10:05–10:40 AM", "Augmenting COD-to-Sulfate ratio in tannery effluent concentrated via direct ultrafiltration: Process optimization and membrane performance evaluation", "Prof. Purnendu Bose · IIT Kanpur"],
+        ["10:40–11:15 AM", "Microbial Fuel Cell (MFC): Electricity Production along with Waste Management", "Prof. R. S. Singh · IIT (BHU), Varanasi"],
+        ["11:15–11:50 AM", "Lecture title to be announced", "Prof. Bhaskar J. Deka · IIT Roorkee"],
+        ["11:50 AM–12:25 PM", "Emerging Contaminants and Groundwater Sustainability: Rethinking the future of Water Security", "Dr. Maliha Ashraf · King Faisal University"],
       ] },
       { entry: ["12:30–1:45 PM", "Lunch break"] },
       { label: "Session IV", title: "Water and Food Security", entries: [
