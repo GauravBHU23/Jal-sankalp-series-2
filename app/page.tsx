@@ -161,9 +161,6 @@ export default function Home() {
           </header>
           <div className="venue-layout">
             <article className="venue-card" data-reveal>
-              <figure className="venue-photo">
-                <Image src="/lecture-hall.webp" alt="Entrance of the Dev & Vardhana Lecture Hall Complex" fill sizes="(max-width: 740px) 100vw, 42vw" />
-              </figure>
               <div className="venue-info">
                 <h3>{event.venue}</h3>
                 <address>IIT (BHU) campus, Varanasi, Uttar Pradesh, India</address>
