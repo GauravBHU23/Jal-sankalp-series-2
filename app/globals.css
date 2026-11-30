@@ -20,7 +20,7 @@ button { font: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { text-wrap: balance; }
-h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.3rem, 5vw, 4.05rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.02; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.05rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.02; }
 h3 { line-height: 1.25; }
 :focus-visible { outline: 3px solid #13766a; outline-offset: 4px; }
 [hidden] { display: none !important; }
@@ -55,7 +55,7 @@ h3 { line-height: 1.25; }
 .hero-copy { min-width: 0; }
 .hero-label { display: flex; width: fit-content; gap: .65rem; align-items: center; margin-bottom: 1.15rem; color: #e8f8b2; }
 .hero-label > span { width: 20px; height: 1px; flex: 0 0 auto; background: #c9e988; }
-.hero h1 { margin-inline-start: -.058em; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(3.7rem, 7.9vw, 7.5rem); line-height: .82; letter-spacing: -.08em; text-wrap: normal; }
+.hero h1 { margin-inline-start: -.058em; font-weight: 500; font-size: clamp(3.7rem, 7.9vw, 7.5rem); line-height: .82; letter-spacing: -.08em; text-wrap: normal; }
 .hero h1 span, .hero h1 em { display: block; }
 .hero h1 em { color: #dcf6a4; font-weight: inherit; }
 .hero-topic { margin-block: 1.55rem 1.4rem; }
@@ -151,7 +151,7 @@ h3 { line-height: 1.25; }
 .venue-photo { position: relative; height: clamp(170px, 24vw, 260px); margin: 0; overflow: hidden; background: #194044; }
 .venue-photo img { object-fit: cover; object-position: 50% 61%; }
 .venue-info { padding: clamp(1.1rem, 3vw, 2rem); }
-.venue-info h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3.2vw, 2.65rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+.venue-info h3 { font-size: clamp(1.65rem, 3.2vw, 2.65rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
 .venue-info address { margin-top: .55rem; color: #dcebe5; font-style: normal; }
 .venue-info p { margin-top: .85rem; color: #dcebe5; }
 .venue-info p small { font-size: .87rem; }
@@ -277,7 +277,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 .event-ribbon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 1.2rem; }
 .event-ribbon-grid > div { display: flex; align-items: center; justify-content: center; gap: .7rem; min-height: 58px; padding-inline: .8rem; }
 .event-ribbon-grid > div + div { border-left: 1px solid #b8d7c12e; }
-.event-ribbon strong { color: #d9f398; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; line-height: 1; }
+.event-ribbon strong { color: #d9f398; font-size: 2rem; font-weight: 500; line-height: 1; }
 .event-ribbon span { max-width: 11ch; color: #d6e7db; font-size: .86rem; line-height: 1.25; }
 .countdown-wrap { margin-top: 1.3rem; }
 .countdown { border-radius: 12px; }
@@ -346,7 +346,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 .footer-brand { display: flex; align-items: center; gap: .8rem; width: fit-content; color: #f6faef !important; }
 .footer-brandmark { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 auto; border: 1px solid #bde2cf3d; border-radius: 50%; background: #edf6ea; }
 .footer-brandmark img { width: 39px; height: auto; }
-.footer-brand strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 600; }
+.footer-brand strong { display: block; font-size: 1.25rem; font-weight: 600; }
 .footer-brand small { display: block; margin-top: .15rem; color: #b9d2c5; font-size: .72rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
 .footer-summary { max-width: 35ch; margin-block: 1.1rem 1.35rem !important; color: #c5d9cf !important; font-size: .96rem !important; }
 .footer-cta { background: #d9f398; color: #153b31 !important; }
@@ -356,7 +356,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 .footer-links a, .footer-event > p:not(.footer-label) { color: #c5d9cf; font-size: .92rem; }
 .footer-links a:hover, .footer-directions:hover, .footer-bottom a:hover { color: #d9f398; }
 .footer-label { color: #d9f398 !important; font-size: .77rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.footer-event h2 { max-width: 24ch; margin-bottom: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; text-transform: none; }
+.footer-event h2 { max-width: 24ch; margin-bottom: 0; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; text-transform: none; }
 .footer-directions { margin-top: .25rem; color: #d9f398 !important; font-size: .92rem !important; font-weight: 750; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid #c8e0d326; }
 .footer-bottom p, .footer-bottom a { color: #b9d2c5; font-size: .83rem; }
@@ -380,7 +380,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 .footer-brand { gap: .7rem; }
 .footer-brandmark { width: 34px; height: 34px; border: 0; background: #18b6a3; }
 .footer-brandmark svg { display: block; width: 27px; height: 27px; }
-.footer-brand strong { font-family: Georgia, "Times New Roman", serif; font-size: .98rem; }
+.footer-brand strong { font-size: .98rem; }
 .footer-brand small { margin-top: .15rem; font-size: .62rem; letter-spacing: .13em; }
 .footer-summary { max-width: 37ch; margin-block: .95rem 0 !important; color: #c2d8d1 !important; font-size: .82rem !important; line-height: 1.65; }
 .footer-links, .footer-event { gap: .55rem; }
@@ -493,7 +493,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 
 .venue-cta { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(1.3rem, 4vw, 3rem); border: 1px solid #b9e3d21f; border-radius: 22px; background: radial-gradient(ellipse at 100% 0%, #176159, #0e403b 50%, #0b3431); color: #f3f8f1; }
 .venue-cta-copy .eyebrow { margin-bottom: .8rem; color: #24d2bf; }
-.venue-cta-copy h3 { max-width: 15ch; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.35rem, 4.2vw, 3.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.01; }
+.venue-cta-copy h3 { max-width: 15ch; font-size: clamp(2.35rem, 4.2vw, 3.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.01; }
 .venue-cta-copy > p:not(.eyebrow) { max-width: 54ch; margin-top: 1rem; color: #c2d8d0; }
 .venue-cta .venue-actions { margin-top: 1.35rem; }
 .venue-cta .button { border-radius: 999px; }
@@ -812,16 +812,16 @@ body { transition: background-color .25s ease, color .25s ease; }
 .agenda-detail-line { display: grid; grid-template-columns: minmax(100px, .34fr) minmax(0, 1fr); gap: .7rem; align-items: start; padding: .22rem 0; }
 .agenda-detail-line + .agenda-detail-line { border-top: 1px solid var(--line); }
 .agenda-detail-line strong { font-size: .86rem; }
-.agenda-detail-line span { min-width: 0; color: var(--muted); font-size: .88rem; line-height: 1.4; overflow-wrap: anywhere; }
+.agenda-detail-line span { color: var(--muted); font-size: .86rem; font-weight: 400; }
 @media (max-width: 740px) {
   .agenda-detail-line { grid-template-columns: minmax(86px, .36fr) minmax(0, 1fr); gap: .5rem; padding: .27rem 0; }
   .agenda-detail-line strong { font-size: .78rem; }
-  .agenda-detail-line span { font-size: .8rem; }
+  .agenda-detail-line span { font-size: .78rem; }
 }
 @media (max-width: 460px) {
   .agenda-detail-line { grid-template-columns: minmax(75px, .35fr) minmax(0, 1fr); gap: .4rem; }
   .agenda-detail-line strong { font-size: .74rem; }
-  .agenda-detail-line span { font-size: .77rem; }
+  .agenda-detail-line span { font-size: .74rem; }
 }
 .map-pin-button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: .48rem .8rem; border: 1px solid #b8d8ce; border-radius: 999px; background: #e6f4ec; color: #0e6c5e !important; font-size: .8rem !important; font-weight: 750; line-height: 1.2; text-decoration: none !important; white-space: nowrap; transition: background .2s, transform .2s; }
 .map-pin-button:hover { background: #c9eee1; transform: translateY(-1px); }

@@ -68,7 +68,7 @@ export default function Schedule() {
                     <div className="agenda-detail-stack">
                       {slot.entries.map(([, title, byline], entryIndex) => (
                         <div className="agenda-detail-line" key={`${title}-${entryIndex}`}>
-                          <strong>{title}</strong><span>{byline}</span>
+                          <span>{title}</span><strong>{byline || ""}</strong>
                         </div>
                       ))}
                     </div>
