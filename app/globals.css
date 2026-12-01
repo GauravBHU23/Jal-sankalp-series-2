@@ -298,6 +298,10 @@ body { transition: background-color .25s ease, color .25s ease; }
 }
 :root[data-theme="dark"] .attendance-notice { border-color: #713b38; background: #381f1d; color: #ffe4e1; }
 :root[data-theme="dark"] .attendance-notice > strong { background: #f08378; color: #39120f; }
+@media (max-width: 600px) {
+  .attendance-notice { flex-wrap: wrap; gap: .45rem; border-radius: 12px; }
+  .attendance-marquee { flex-basis: 100%; }
+}
 .hero h1 { font-size: clamp(3.6rem, 7.1vw, 6.9rem); line-height: .88; }
 .hero-theme { max-width: 26ch; }
 .hero-figure { border-radius: 1.15rem; }
