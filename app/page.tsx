@@ -25,7 +25,6 @@ const themes = [
 const materials = [
   ["programme", "Programme schedule", "Day-by-day session timings and lecture titles"],
   ["brochure", "Event brochure", "Symposium information and invited speakers"],
-  ["standee", "Event standee", "Event poster with the full lineup"],
 ] as const;
 
 function RegistrationLink({ className = "button", children = "Register now" }: { className?: string; children?: string }) {
@@ -175,7 +174,6 @@ export default function Home() {
             <figure className="venue-map" aria-labelledby="venue-map-caption" data-reveal>
               <figcaption id="venue-map-caption">
                 <div><strong>Dev & Vardhana Lecture Hall Complex</strong><span>Lecture Theatre pin · IIT (BHU), Varanasi</span></div>
-                <a className="map-pin-button" href={event.directions} target="_blank" rel="noreferrer">View exact pin</a>
               </figcaption>
               <div className="map-frame">
                 <iframe src={event.mapEmbed} title="Google Maps pin for the Dev & Vardhana Lecture Hall Complex"

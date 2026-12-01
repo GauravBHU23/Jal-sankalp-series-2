@@ -804,7 +804,6 @@ body { transition: background-color .25s ease, color .25s ease; }
   .venue-map figcaption { align-items: flex-start; }
   .venue-map figcaption strong { font-size: .88rem; }
   .venue-map figcaption span { font-size: .75rem; }
-  .map-pin-button { min-height: 33px; padding: .4rem .62rem; font-size: .72rem !important; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem .85rem; }
   .footer-about { grid-column: 1 / -1; }
   .footer-summary { font-size: .78rem !important; }
@@ -855,10 +854,6 @@ body { transition: background-color .25s ease, color .25s ease; }
   .agenda-detail-line strong { font-size: .74rem; }
   .agenda-detail-line span { font-size: .74rem; }
 }
-.map-pin-button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: .48rem .8rem; border: 1px solid #b8d8ce; border-radius: 999px; background: #e6f4ec; color: #0e6c5e !important; font-size: .8rem !important; font-weight: 750; line-height: 1.2; text-decoration: none !important; white-space: nowrap; transition: background .2s, transform .2s; }
-.map-pin-button:hover { background: #c9eee1; transform: translateY(-1px); }
-:root[data-theme="dark"] .map-pin-button { border-color: #49756a; background: #1b3a33; color: #acf0dd !important; }
-:root[data-theme="dark"] .map-pin-button:hover { background: #255248; }
 
 /* Final phone layout refinements for narrow screens. */
 @media (max-width: 600px) {
