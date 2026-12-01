@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 const links = [
+  ["Home", "#home"],
   ["About", "#about"],
   ["Programme", "#programme"],
   ["Speakers", "#speakers"],

@@ -39,7 +39,7 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="topbar">
         <div className="container nav">
-          <a className="brand" href="#" aria-label="BHU Jal Sankalp home">
+          <a className="brand" href="#home" aria-label="BHU Jal Sankalp home">
             <span className="brand-mark"><Image src="/series-emblem.png" alt="" width={40} height={40} /></span>
             <span>BHU Jal Sankalp <small>IIT (BHU) Varanasi · 2026</small></span>
           </a>
@@ -49,7 +49,7 @@ export default function Home() {
         <div className="reading-progress" aria-hidden="true" />
       </header>
       <main id="main">
-        <section className="hero" aria-labelledby="event-title">
+        <section className="hero" id="home" aria-labelledby="event-title">
           <div className="hero-ripples" aria-hidden="true" />
           <div className="water-currents" aria-hidden="true">
             <svg viewBox="0 0 1600 420" preserveAspectRatio="none">
