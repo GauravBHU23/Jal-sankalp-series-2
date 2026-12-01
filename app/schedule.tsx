@@ -3,7 +3,12 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { programme, speakers } from "./event";
 
-type TimedEntry = readonly [time: string, title: string, byline?: string];
+type TimedEntry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online"];
+
+function SessionByline({ byline, sessionMode }: { byline?: string; sessionMode?: "Online" }) {
+  if (!byline) return null;
+  return <>{byline}{sessionMode && <span className="session-mode">{sessionMode}</span>}</>;
+}
 
 const countryZones: Record<string, { timeZone: string; label: string }> = {
   Germany: { timeZone: "Europe/Berlin", label: "Germany (CET)" },
@@ -101,7 +106,8 @@ export default function Schedule() {
           {day.items.map((item) => {
             if ("entry" in item) {
               const [time, title, byline] = item.entry;
-              return <div className="agenda-row agenda-single" key={title}><AgendaTime time={time} byline={byline} dayIndex={index} /><div><h3>{title}</h3>{byline && <p>{byline}</p>}</div></div>;
+              const sessionMode = item.entry[3];
+              return <div className="agenda-row agenda-single" key={title}><AgendaTime time={time} byline={byline} dayIndex={index} /><div><h3>{title}</h3>{byline && <p><SessionByline byline={byline} sessionMode={sessionMode} /></p>}</div></div>;
             }
             return (
               <section className="agenda-group" key={item.label}>
@@ -110,9 +116,9 @@ export default function Schedule() {
                   <div className="agenda-row agenda-shared-row" key={`${slot.time}-${slotIndex}`}>
                     <AgendaTime time={slot.time} byline={slot.entries[0][2]} dayIndex={index} />
                     <div className="agenda-detail-stack">
-                      {slot.entries.map(([, title, byline], entryIndex) => (
+                      {slot.entries.map(([, title, byline, sessionMode], entryIndex) => (
                         <div className="agenda-detail-line" key={`${title}-${entryIndex}`}>
-                          <span>{title}</span><strong>{byline || ""}</strong>
+                          <span>{title}</span><strong><SessionByline byline={byline} sessionMode={sessionMode} /></strong>
                         </div>
                       ))}
                     </div>
@@ -120,7 +126,7 @@ export default function Schedule() {
                 ) : (
                   <div className="agenda-row" key={`${slot.time}-${slotIndex}`}>
                     <AgendaTime time={slot.time} byline={slot.entries[0][2]} dayIndex={index} />
-                    <div>{slot.entries[0][2] && <p className="agenda-byline">{slot.entries[0][2]}</p>}<p>{slot.entries[0][1]}</p></div>
+                    <div>{slot.entries[0][2] && <p className="agenda-byline"><SessionByline byline={slot.entries[0][2]} sessionMode={slot.entries[0][3]} /></p>}<p>{slot.entries[0][1]}</p></div>
                   </div>
                 ))}
               </section>

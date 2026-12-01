@@ -12,21 +12,21 @@ export const event = {
 };
 
 export const speakers = [
-  ["jorg-rinklebe", "Prof. Jörg Rinklebe", "University of Wuppertal", "Germany"],
+  ["jorg-rinklebe", "Prof. Jörg Rinklebe", "University of Wuppertal", "Germany", "Online"],
   ["sidhharth-roy", "Prof. Sidhharth Roy", "Rutgers University", "USA"],
-  ["alon-shepon", "Prof. Alon Shepon", "Tel Aviv University", "Israel"],
-  ["jesper-pedersen", "Dr. Jesper Skov B. Pedersen", "Aarhus University", "Denmark"],
-  ["maliha-ashraf", "Dr. Maliha Ashraf", "King Faisal University", "Saudi Arabia"],
+  ["alon-shepon", "Prof. Alon Shepon", "Tel Aviv University", "Israel", "Online"],
+  ["jesper-pedersen", "Dr. Jesper Skov B. Pedersen", "Aarhus University", "Denmark", "Online"],
+  ["maliha-ashraf", "Dr. Maliha Ashraf", "King Faisal University", "Saudi Arabia", "Online"],
   ["santosh-thampi", "Prof. Santosh G. Thampi", "NIT Calicut", "India"],
   ["sb-dwivedi", "Prof. S. B. Dwivedi", "IIT (BHU), Varanasi", "India"],
   ["v-srinivasan", "Prof. V. Srinivasan", "IIT Madras", "India"],
-  ["ysr-rao", "Dr. YSR Rao", "NIH Roorkee", "India"],
+  ["ysr-rao", "Dr. YSR Rao", "NIH Roorkee", "India", "Online"],
   ["rs-singh", "Prof. R. S. Singh", "IIT (BHU), Varanasi", "India"],
   ["purnendu-bose", "Prof. Purnendu Bose", "IIT Kanpur", "India"],
-  ["bhaskar-deka", "Prof. Bhaskar J. Deka", "IIT Roorkee", "India"],
+  ["bhaskar-deka", "Prof. Bhaskar J. Deka", "IIT Roorkee", "India", "Online"],
   ["akash-tiwari", "Dr. Akash Tiwari", "SLCR, IIT (BHU), Varanasi", "India"],
-  ["shushobhit-chaudhary", "Dr. Shushobhit Chaudhary", "IIT (ISM) Dhanbad", "India"],
-  ["swatantra-singh", "Prof. Swatantra Pratap Singh", "IIT Bombay", "India"],
+  ["shushobhit-chaudhary", "Dr. Shushobhit Chaudhary", "IIT (ISM) Dhanbad", "India", "Online"],
+  ["swatantra-singh", "Prof. Swatantra Pratap Singh", "IIT Bombay", "India", "Online"],
 ] as const;
 
 export const committee = [
@@ -56,7 +56,7 @@ export const committee = [
   ] },
 ] as const;
 
-type Entry = readonly [time: string, title: string, byline?: string];
+type Entry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online"];
 type Group = { title: string; label: string; entries: readonly Entry[] };
 type ProgrammeItem = Group | { entry: Entry };
 
@@ -80,13 +80,13 @@ export const programme: readonly { date: string; number: string; format: string;
       { label: "Session I", title: "Remote Sensing and GIS Application and River–Aquifer Exchanges", entries: [
         ["11:00–11:35 AM", "Bridging the Data Gap: Geoinformatics for Environmental Monitoring, Infrastructure Safety and Disaster Management", "Prof. Santosh G. Thampi · NIT Calicut"],
         ["11:35 AM–12:10 PM", "Decision Support System for Water Resource Management", "Dr. Akash Tiwari · SLCR, IIT (BHU), Varanasi"],
-        ["12:10–12:45 PM", "Spatiotemporal Reliability and Hydrological Utility of Satellite-Based Rainfall Estimates", "Dr. Shushobhit Chaudhary · IIT (ISM) Dhanbad"],
+        ["12:10–12:45 PM", "Spatiotemporal Reliability and Hydrological Utility of Satellite-Based Rainfall Estimates", "Dr. Shushobhit Chaudhary · IIT (ISM) Dhanbad", "Online"],
       ] },
       { entry: ["12:45–2:30 PM", "Lunch break"] },
       { label: "Session II", title: "Managed Aquifer Recharge and River–Aquifer Exchanges", entries: [
         ["2:30–3:10 PM", "Managed aquifer recharge site identification constraints from walk-TEM and flow-TEM: A case study of Varuna basin", "Prof. S. B. Dwivedi · IIT (BHU), Varanasi"],
         ["3:10–3:40 PM", "Managed Aquifer Recharge and River–Aquifer Exchanges", "Prof. V. Srinivasan · IIT Madras"],
-        ["3:40–4:15 PM", "Modeling Stream–Aquifer Interaction for RBF Well", "Dr. YSR Rao · NIH Roorkee"],
+        ["3:40–4:15 PM", "Modeling Stream–Aquifer Interaction for RBF Well", "Dr. YSR Rao · NIH Roorkee", "Online"],
       ] },
       { entry: ["4:15–5:00 PM", "Panel discussion and closing remarks"] },
     ],
@@ -95,17 +95,17 @@ export const programme: readonly { date: string; number: string; format: string;
     date: "Friday, 04 December", number: "Day 2", format: "First session at 9:30 AM",
     items: [
       { label: "Session III", title: "Advanced Water Remediation Technologies", entries: [
-        ["9:30–10:05 AM", "Electroconductive Membranes: Redefining the Selectivity–Permeability Paradigm for Desalination and Wastewater Treatment", "Prof. Swatantra Pratap Singh · IIT Bombay"],
+        ["9:30–10:05 AM", "Electroconductive Membranes: Redefining the Selectivity–Permeability Paradigm for Desalination and Wastewater Treatment", "Prof. Swatantra Pratap Singh · IIT Bombay", "Online"],
         ["10:05–10:40 AM", "Augmenting COD-to-Sulfate ratio in tannery effluent concentrated via direct ultrafiltration: Process optimization and membrane performance evaluation", "Prof. Purnendu Bose · IIT Kanpur"],
         ["10:40–11:15 AM", "Microbial Fuel Cell (MFC): Electricity Production along with Waste Management", "Prof. R. S. Singh · IIT (BHU), Varanasi"],
-        ["11:15–11:50 AM", "Lecture title to be announced", "Prof. Bhaskar J. Deka · IIT Roorkee"],
-        ["11:50 AM–12:25 PM", "Emerging Contaminants and Groundwater Sustainability: Rethinking the future of Water Security", "Dr. Maliha Ashraf · King Faisal University"],
+        ["11:15–11:50 AM", "Lecture title to be announced", "Prof. Bhaskar J. Deka · IIT Roorkee", "Online"],
+        ["11:50 AM–12:25 PM", "Emerging Contaminants and Groundwater Sustainability: Rethinking the future of Water Security", "Dr. Maliha Ashraf · King Faisal University", "Online"],
       ] },
       { entry: ["12:30–1:45 PM", "Lunch break"] },
       { label: "Session IV", title: "Water and Food Security", entries: [
-        ["2:00–2:35 PM", "Advanced and Sustainable Technologies for Pollution Control of Soil and Water", "Prof. Jörg Rinklebe · University of Wuppertal"],
-        ["2:35–3:10 PM", "Lecture title to be announced", "Dr. Jesper Skov B. Pedersen · Aarhus University"],
-        ["3:10–3:45 PM", "Imagining sustainable food system transitions", "Prof. Alon Shepon · Tel Aviv University"],
+        ["2:00–2:35 PM", "Advanced and Sustainable Technologies for Pollution Control of Soil and Water", "Prof. Jörg Rinklebe · University of Wuppertal", "Online"],
+        ["2:35–3:10 PM", "Lecture title to be announced", "Dr. Jesper Skov B. Pedersen · Aarhus University", "Online"],
+        ["3:10–3:45 PM", "Imagining sustainable food system transitions", "Prof. Alon Shepon · Tel Aviv University", "Online"],
         ["3:45–4:20 PM", "Preventing Lead (Pb) Contamination in Rural Water Systems in Low- and Middle-Income Countries: An Implementation Science Case Study from Ghana", "Prof. Sidhharth Roy · Rutgers University"],
       ] },
       { entry: ["4:20–5:00 PM", "Valedictory session", "Formal vote of thanks followed by group photographs"] },

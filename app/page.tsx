@@ -132,10 +132,10 @@ export default function Home() {
             <p>Researchers and practitioners from six countries.</p>
           </header>
           <div className="speakers-grid">
-            {speakers.map(([key, name, institution, country]) => (
+            {speakers.map(([key, name, institution, country, sessionMode]) => (
               <article className="speaker-card" key={key} data-reveal>
                 <div className={`speaker-photo portrait-${key}`}><Image src={`/people/${key}.webp`} alt="" width={400} height={333} /></div>
-                <div className="speaker-info"><p className="country">{country}</p><h3>{name}</h3><p>{institution}</p></div>
+                <div className="speaker-info"><p className="country">{country}{sessionMode && <span className="session-mode">{sessionMode}</span>}</p><h3>{name}</h3><p>{institution}</p></div>
               </article>
             ))}
           </div>
