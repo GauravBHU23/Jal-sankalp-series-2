@@ -414,6 +414,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 .button-nav:hover { background: #55dfcc; }
 .theme-toggle { width: 36px; height: 36px; border-color: #b9d7ce2b; background: transparent; color: #d7e8df; font-size: 1.05rem; }
 .theme-toggle:hover { background: #ffffff12; }
+.theme-toggle svg { width: 20px; height: 20px; flex: none; }
 .hero { background: linear-gradient(120deg, #0d403b 0%, #0b3935 50%, #10554e 100%); }
 .hero .container { width: min(100% - 2rem, 990px); }
 .hero-partners { justify-content: flex-start; gap: .55rem; padding-block: 1.35rem .15rem; }
