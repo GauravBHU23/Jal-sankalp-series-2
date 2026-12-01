@@ -135,7 +135,7 @@ export default function Home() {
             {speakers.map(([key, name, institution, country, sessionMode]) => (
               <article className="speaker-card" key={key} data-reveal>
                 <div className={`speaker-photo portrait-${key}`}><Image src={`/people/${key}.webp`} alt="" width={400} height={333} /></div>
-                <div className="speaker-info"><p className="country">{country}{sessionMode && <span className="session-mode">{sessionMode}</span>}</p><h3>{name}</h3><p>{institution}</p></div>
+                <div className="speaker-info"><p className="country">{country}<span className={`session-mode session-mode-${(sessionMode || "Offline").toLowerCase()}`}>{sessionMode || "Offline"}</span></p><h3>{name}</h3><p>{institution}</p></div>
               </article>
             ))}
           </div>

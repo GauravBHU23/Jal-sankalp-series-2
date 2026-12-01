@@ -56,7 +56,7 @@ export const committee = [
   ] },
 ] as const;
 
-type Entry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online"];
+type Entry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online" | "Offline"];
 type Group = { title: string; label: string; entries: readonly Entry[] };
 type ProgrammeItem = Group | { entry: Entry };
 

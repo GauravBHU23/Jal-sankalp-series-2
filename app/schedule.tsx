@@ -3,11 +3,18 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { programme, speakers } from "./event";
 
-type TimedEntry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online"];
+type TimedEntry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online" | "Offline"];
 
-function SessionByline({ byline, sessionMode }: { byline?: string; sessionMode?: "Online" }) {
+function getSessionMode(byline: string | undefined, sessionMode: "Online" | "Offline" | undefined) {
+  if (sessionMode) return sessionMode;
+  if (!byline) return undefined;
+  return speakers.find(([, name]) => byline.startsWith(name)) ? "Offline" as const : undefined;
+}
+
+function SessionByline({ byline, sessionMode }: { byline?: string; sessionMode?: "Online" | "Offline" }) {
   if (!byline) return null;
-  return <>{byline}{sessionMode && <span className="session-mode">{sessionMode}</span>}</>;
+  const resolvedMode = getSessionMode(byline, sessionMode);
+  return <>{byline}{resolvedMode && <span className={`session-mode session-mode-${resolvedMode.toLowerCase()}`}>{resolvedMode}</span>}</>;
 }
 
 const countryZones: Record<string, { timeZone: string; label: string }> = {

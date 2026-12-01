@@ -817,7 +817,9 @@ body { transition: background-color .25s ease, color .25s ease; }
 .agenda-detail-line strong { font-size: .86rem; }
 .agenda-detail-line span { color: var(--muted); font-size: .86rem; font-weight: 400; }
 .session-mode { display: inline-flex; align-items: center; margin-left: .48rem; padding: .12rem .42rem; border: 1px solid #80c6b5; border-radius: 999px; background: #e5f5ef; color: #0b695d; font-size: .68rem; font-weight: 800; line-height: 1.35; vertical-align: middle; white-space: nowrap; }
+.session-mode-offline { border-color: #bdc9c5; background: #f1f4f2; color: #52625d; }
 :root[data-theme="dark"] .session-mode { border-color: #4a7b70; background: #1d4037; color: #b2ead8; }
+:root[data-theme="dark"] .session-mode-offline { border-color: #53615d; background: #26332f; color: #c3d0ca; }
 @media (max-width: 740px) {
   .agenda-detail-line { grid-template-columns: minmax(86px, .36fr) minmax(0, 1fr); gap: .5rem; padding: .27rem 0; }
   .agenda-detail-line strong { font-size: .78rem; }
