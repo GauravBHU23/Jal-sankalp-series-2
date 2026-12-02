@@ -183,7 +183,8 @@ h3 { line-height: 1.25; }
 .materials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .material-card { display: flex; align-items: center; gap: .72rem; padding: .85rem; border: 1px solid var(--line); border-radius: 8px; background: white; }
 .material-card:hover { border-color: var(--teal); }
-.pdf-label { border-radius: 4px; background: var(--pale); color: var(--teal); padding: .4rem .42rem; font-size: .75rem; font-weight: 800; }
+.download-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; background: var(--dark); color: white; }
+.download-icon svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .material-card strong, .material-card small { text-transform: capitalize; }
 .material-card small { display: block; color: var(--muted); font-size: .87rem; line-height: 1.35; }
 
@@ -355,7 +356,6 @@ body { transition: background-color .25s ease, color .25s ease; }
 :root[data-theme="dark"] .agenda-group header span { color: #91d6bf; }
 :root[data-theme="dark"] .agenda-row + .agenda-row { border-color: var(--line); }
 :root[data-theme="dark"] .speaker-photo { background: #243b36; }
-:root[data-theme="dark"] .pdf-label { background: #1d3932; color: #a7dfc8; }
 :root[data-theme="dark"] .venue-map iframe { opacity: .82; }
 :root[data-theme="dark"] .committee-card:nth-child(6n + 1) { background: #20392c; border-color: #55795f; }
 :root[data-theme="dark"] .committee-card:nth-child(6n + 1) h3 { color: #a0d4ad; border-color: #55795f; }

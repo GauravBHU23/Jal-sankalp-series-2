@@ -23,7 +23,7 @@ const themes = [
 ] as const;
 
 const materials = [
-  ["programme", "Download schedule", "Day-by-day session timings and lecture titles"],
+  ["programme", "Download programme", "Day-by-day session timings and lecture titles"],
   ["brochure", "Download brochure", "Symposium information and invited speakers"],
 ] as const;
 
@@ -228,7 +228,12 @@ export default function Home() {
             <div className="materials-grid">
               {materials.map(([file, title, description]) => (
                 <a className="material-card" key={file} href={`/documents/${file}.pdf`} download={`${file}.pdf`} aria-label={`${title} PDF`} data-reveal>
-                  <span className="pdf-label" aria-hidden="true">PDF</span><span><strong>{title}</strong><small>{description}</small></span>
+                  <span className="download-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v3h14v-3" />
+                    </svg>
+                  </span>
+                  <span><strong>{title}</strong><small>{description}</small></span>
                 </a>
               ))}
             </div>
