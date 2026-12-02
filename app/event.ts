@@ -13,7 +13,7 @@ export const event = {
 
 export const speakers = [
   ["jorg-rinklebe", "Prof. Jörg Rinklebe", "University of Wuppertal", "Germany", "Online"],
-  ["sidhharth-roy", "Prof. Sidhharth Roy", "Rutgers University", "USA"],
+  ["siddhartha-roy", "Prof. Siddhartha Roy", "Rutgers University", "USA"],
   ["alon-shepon", "Prof. Alon Shepon", "Tel Aviv University", "Israel", "Online"],
   ["jesper-pedersen", "Dr. Jesper Skov B. Pedersen", "Aarhus University", "Denmark", "Online"],
   ["maliha-ashraf", "Dr. Maliha Ashraf", "King Faisal University", "Saudi Arabia", "Online"],
@@ -106,7 +106,7 @@ export const programme: readonly { date: string; number: string; format: string;
         ["2:00–2:35 PM", "Advanced and Sustainable Technologies for Pollution Control of Soil and Water", "Prof. Jörg Rinklebe · University of Wuppertal", "Online"],
         ["2:35–3:10 PM", "Lecture title to be announced", "Dr. Jesper Skov B. Pedersen · Aarhus University", "Online"],
         ["3:10–3:45 PM", "Imagining sustainable food system transitions", "Prof. Alon Shepon · Tel Aviv University", "Online"],
-        ["3:45–4:20 PM", "Preventing Lead (Pb) Contamination in Rural Water Systems in Low- and Middle-Income Countries: An Implementation Science Case Study from Ghana", "Prof. Sidhharth Roy · Rutgers University"],
+        ["3:45–4:20 PM", "Preventing Lead (Pb) Contamination in Rural Water Systems in Low- and Middle-Income Countries: An Implementation Science Case Study from Ghana", "Prof. Siddhartha Roy · Rutgers University"],
       ] },
       { entry: ["4:20–5:00 PM", "Valedictory session", "Formal vote of thanks followed by group photographs"] },
     ],
