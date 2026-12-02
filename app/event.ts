@@ -80,7 +80,7 @@ export const programme: readonly { date: string; number: string; format: string;
       { label: "Session I", title: "Remote Sensing and GIS Application and River–Aquifer Exchanges", entries: [
         ["11:00–11:35 AM", "Bridging the Data Gap: Geoinformatics for Environmental Monitoring, Infrastructure Safety and Disaster Management", "Prof. Santosh G. Thampi · NIT Calicut"],
         ["11:35 AM–12:10 PM", "Decision Support System for Water Resource Management", "Dr. Akash Tiwari · SLCR, IIT (BHU), Varanasi"],
-        ["12:10–12:45 PM", "Managed aquifer recharge site identification constraints from walk-TEM and flow-TEM: A case study of Varuna basin", "Prof. S. B. Dwivedi · IIT (BHU), Varanasi"],
+        ["12:10–12:45 PM", "Managed aquifer recharge site identification constraints from walk-TEM and Floa-TEM: A case study of Varuna basin", "Prof. S. B. Dwivedi · IIT (BHU), Varanasi"],
       ] },
       { entry: ["12:45–2:30 PM", "Lunch break"] },
       { label: "Session II", title: "Managed Aquifer Recharge and River–Aquifer Exchanges", entries: [
