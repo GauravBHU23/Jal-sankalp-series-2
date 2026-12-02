@@ -104,7 +104,14 @@ export default function Schedule() {
             </button>
           ))}
         </div>
-        <a className="button button-outline programme-pdf" href="/documents/programme.pdf" target="_blank" rel="noreferrer">Open programme PDF</a>
+        <a className="button button-outline programme-pdf" href="/documents/programme.pdf" target="_blank" rel="noreferrer" aria-label="Open programme PDF">
+          <span>Open programme</span>
+          <span className="download-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v3h14v-3" />
+            </svg>
+          </span>
+        </a>
       </div>
 
       {programme.map((day, index) => (

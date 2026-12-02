@@ -141,7 +141,8 @@ h3 { line-height: 1.25; }
 .speaker-info .country { color: var(--teal); font-weight: 750; }
 .speaker-card-pdf { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 40px; margin-top: .7rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; color: var(--teal); font-size: .8rem; font-weight: 750; line-height: 1.2; text-decoration: none; transition: background-color .2s, border-color .2s; }
 .speaker-card-pdf:hover { border-color: var(--teal); background: var(--pale); }
-.speaker-card-pdf-badge { flex: 0 0 auto; padding: .2rem .38rem; border-radius: 4px; background: var(--pale); font-size: .64rem; letter-spacing: .04em; }
+.download-action-icon { display: grid; place-items: center; width: 20px; height: 20px; flex: 0 0 auto; }
+.download-action-icon svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .committee-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
 .committee-card { padding: 1rem; border: 1px solid var(--line); background: white; border-radius: 8px; }
 .committee-card h3 { font-size: 1rem; color: var(--teal); border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
@@ -162,17 +163,10 @@ h3 { line-height: 1.25; }
 .committee-card img { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 6px; object-fit: cover; }
 .committee-card strong { font-size: .95rem; }
 .committee-card li p { font-size: .865rem; color: var(--muted); line-height: 1.28; }
-.organizing-crew-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .95rem; }
-.organizing-crew-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; }
-.organizing-crew-photo { aspect-ratio: 1.25; background: var(--pale); }
-.organizing-crew-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-.organizing-crew-info { padding: .8rem; }
-.organizing-crew-info h3 { margin-bottom: .25rem; font-size: .98rem; overflow-wrap: anywhere; }
-.organizing-crew-info p { color: var(--muted); font-size: .82rem; line-height: 1.35; }
-.organizing-crew-contact { display: block; min-width: 0; margin-top: .45rem; color: var(--teal); font-size: .75rem; line-height: 1.35; text-decoration: none; }
-.organizing-crew-contact-label { display: block; margin-bottom: .08rem; color: var(--muted); font-size: .64rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
-.organizing-crew-contact-value { display: block; overflow-wrap: anywhere; }
-.organizing-crew-contact:hover .organizing-crew-contact-value { text-decoration: underline; text-underline-offset: .15em; }
+.team-group-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
+.team-group-card li { align-items: flex-start; }
+.team-group-card li > div { min-width: 0; }
+.team-group-card li p { font-size: .82rem; color: var(--muted); line-height: 1.28; }
 
 .venue-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(.9rem, 2.4vw, 1.6rem); }
 .venue-card, .venue-map { min-width: 0; overflow: hidden; border-radius: 16px; }
@@ -208,7 +202,7 @@ h3 { line-height: 1.25; }
 @media (max-width: 980px) {
   .container { width: min(100% - 3.25rem, 1240px); }
   .speakers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .organizing-crew-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .team-group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 740px) {
@@ -230,7 +224,7 @@ h3 { line-height: 1.25; }
   .partners img:nth-child(3), .partners img:nth-child(5) { max-height: 38px; }
   .speakers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
   .committee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-  .organizing-crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .team-group-grid { grid-template-columns: 1fr; gap: .65rem; }
   .materials-grid { grid-template-columns: 1fr; }
 }
 
@@ -257,7 +251,7 @@ h3 { line-height: 1.25; }
   .partners img { max-width: 26%; max-height: 37px; }
   .speakers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .committee-grid { grid-template-columns: 1fr; }
-  .organizing-crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-group-grid { grid-template-columns: 1fr; }
   .themes { gap: .5rem; }
   .themes article { padding: .75rem; }
   .agenda-row { grid-template-columns: 1fr; }
@@ -718,7 +712,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 @media (prefers-reduced-motion: reduce) {
   .hero-photo { animation: none !important; }
 }
-.programme-pdf { min-height: 40px; margin-top: .85rem; border-color: var(--teal); border-radius: 999px; color: var(--teal); text-decoration: none; }
+.programme-pdf { min-height: 40px; margin-top: .85rem; gap: .45rem; border-color: var(--teal); border-radius: 999px; color: var(--teal); text-decoration: none; }
 .programme-pdf:hover { background: var(--teal); color: #fff; }
 .theme-toggle { border-color: #bed3ca; box-shadow: 0 2px 8px #0b302914; }
 .theme-toggle svg { transition: transform .25s ease; }
@@ -875,6 +869,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 .agenda-detail-line { display: grid; grid-template-columns: minmax(100px, .34fr) minmax(0, 1fr); gap: .7rem; align-items: start; padding: .22rem 0; }
 .agenda-detail-line + .agenda-detail-line { border-top: 1px solid var(--line); }
 .agenda-detail-line strong { font-size: .86rem; }
+.team-section-heading h2 { max-width: none; font-size: clamp(1.35rem, 7.6vw, 3.15rem); white-space: nowrap; }
 .agenda-detail-line span { color: var(--muted); font-size: .86rem; font-weight: 400; }
 .session-mode { display: inline-flex; align-items: center; margin-left: .48rem; padding: .12rem .42rem; border: 1px solid #80c6b5; border-radius: 999px; background: #e5f5ef; color: #0b695d; font-size: .68rem; font-weight: 800; line-height: 1.35; vertical-align: middle; white-space: nowrap; }
 .session-mode-offline { border-color: #bdc9c5; background: #f1f4f2; color: #52625d; }

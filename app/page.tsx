@@ -4,7 +4,7 @@ import ScrollMotion from "./scroll-motion";
 import Schedule from "./schedule";
 import ThemeToggle from "./theme-toggle";
 import MobileMenu from "./mobile-menu";
-import { committee, event, organizingCrew, speakers } from "./event";
+import { adminTeam, committee, event, organizingCrew, organizingTeam, speakers } from "./event";
 
 const partners = [
   ["denmark", "Embassy of Denmark, New Delhi", 165, 48],
@@ -25,6 +25,12 @@ const themes = [
 const materials = [
   ["programme", "Download programme", "Day-by-day session timings and lecture titles"],
   ["brochure", "Download brochure", "Symposium information and invited speakers"],
+] as const;
+
+const teamGroups = [
+  ["admin-team", "Admin Team", adminTeam],
+  ["organising-team", "Organising Crew", organizingTeam],
+  ["organising-crew", "Organising Crew", organizingCrew],
 ] as const;
 
 const speakerCardFiles: Partial<Record<(typeof speakers)[number][0], string>> = {
@@ -169,7 +175,12 @@ export default function Home() {
                     <p>{institution}</p>
                     {speakerCard && (
                       <a className="speaker-card-pdf" href={`/Speaker%20Card/${encodeURIComponent(speakerCard)}`} target="_blank" rel="noreferrer" aria-label={`View ${name}'s speaker card PDF`}>
-                        <span>View speaker card</span><span className="speaker-card-pdf-badge" aria-hidden="true">PDF</span>
+                        <span>View speaker card</span>
+                        <span className="download-action-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v3h14v-3" />
+                          </svg>
+                        </span>
                       </a>
                     )}
                   </div>
@@ -181,7 +192,7 @@ export default function Home() {
 
         <section className="section committee" id="committee">
           <div className="container">
-            <header className="section-heading" data-reveal><h2>Organizing committee</h2></header>
+            <header className="section-heading" data-reveal><h2>Organising Committee</h2></header>
             <div className="committee-grid">
               {committee.map(({ role, members }) => <article className="committee-card" key={role} data-reveal>
                 <h3>{role}</h3>
@@ -193,30 +204,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section container organizing-crew" id="organizing-crew">
-          <header className="section-heading" data-reveal><h2>Organizing crew</h2></header>
-          <div className="organizing-crew-grid">
-            {organizingCrew.map(({ name, position, photo, email, phone }) => (
-              <article className="organizing-crew-card" key={name} data-reveal>
-                <div className="organizing-crew-photo">
-                  <Image src={`/Organising%20crew/${photo}`} alt="" width={400} height={333} />
-                </div>
-                <div className="organizing-crew-info">
-                  <h3>{name}</h3>
-                  <p>{position}</p>
-                  {email && (
-                    <a className="organizing-crew-contact" href={`mailto:${email}`}>
-                      <span className="organizing-crew-contact-label">Email</span>
-                      <span className="organizing-crew-contact-value">{email}</span>
-                    </a>
-                  )}
-                  {phone && (
-                    <a className="organizing-crew-contact" href={`tel:${phone.replace(/\s/g, "")}`}>
-                      <span className="organizing-crew-contact-label">Phone</span>
-                      <span className="organizing-crew-contact-value">{phone}</span>
-                    </a>
-                  )}
-                </div>
+        <section className="section container" id="teams">
+          <header className="section-heading team-section-heading" data-reveal><h2>Admin & Organising Crew</h2></header>
+          <div className="team-group-grid">
+            {teamGroups.map(([key, title, members]) => (
+              <article className="committee-card team-group-card" key={key} data-reveal>
+                <h3>{title}</h3>
+                <ul>{members.map(({ key, name, position, photo }) => (
+                  <li key={key}>
+                    <Image src={`/Organising%20crew/${photo}`} alt="" width={56} height={56} />
+                    <div>
+                      <strong>{name}</strong>
+                      <p>{position}</p>
+                    </div>
+                  </li>
+                ))}</ul>
               </article>
             ))}
           </div>

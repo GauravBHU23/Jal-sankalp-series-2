@@ -45,7 +45,7 @@ export const committee = [
   { role: "Convenor", members: [
     ["anurag-ohri", "Prof. Anurag Ohri", "Professor, Civil Engineering, SLCR, IIT (BHU)"],
   ] },
-  { role: "Organizing Secretary and Co-Ordinator", members: [
+  { role: "Organising Secretary and Co-Ordinator", members: [
     ["rahul-singh", "Dr. Rahul Singh", "Assistant Professor, Civil Engineering, IIT (BHU)"],
     ["harsimran-kaur", "Dr. Harsimran Kaur", "Assistant Professor, Civil Engineering, IIT (BHU)"],
   ] },
@@ -56,16 +56,22 @@ export const committee = [
   ] },
 ] as const;
 
-type CrewMember = { name: string; position: string; photo: string; email?: string; phone?: string };
+type TeamMember = { key: string; name: string; position: string; photo: string };
 
-export const organizingCrew: readonly CrewMember[] = [
-  { name: "Chandan Singh", position: "Senior Project Manager, SLCR", photo: "chandan.jpg" },
-  { name: "Gaurav Kumar", position: "SLCR, IIT (BHU)", photo: "gaurav.jpg", email: "Gaurav.saf.civ26@itbhu.ac.in", phone: "+91 8709393673" },
-  { name: "Adarsh Tiwari", position: "Research Scholar, IIT (BHU)", photo: "Adarsh.jpg", email: "adarsh.civ25@itbhu.ac.in", phone: "8887575159" },
-  { name: "Anushika Kumari", position: "Research Scholar, IIT (BHU)", photo: "Anushika.jpg", email: "anushikhakumari.rs.civ25@iitbhu.ac.in", phone: "+91 70701 82871" },
-  { name: "Amrish Kumar", position: "Research Scholar, IIT (BHU)", photo: "Amrish.jpg", email: "amrishkumar.civ25@itbhu.ac.in", phone: "+91 8858527444" },
-  { name: "Pooja Yadav", position: "Research Scholar, IIT (BHU)", photo: "pooja.jpg", email: "poojayadav.civ25@itbhu.ac.in", phone: "+91 9415490953" },
-  { name: "Omkaran", position: "Research Scholar, IIT (BHU)", photo: "Omkaran.jpg", email: "omkaran.civ25@iitbhu.ac.in", phone: "6306343178" },
+export const adminTeam: readonly TeamMember[] = [
+  { key: "chandan-singh", name: "Chandan Singh", position: "Senior Project Manager, SLCR", photo: "chandan.jpg" },
+];
+
+export const organizingTeam: readonly TeamMember[] = [
+  { key: "gaurav-kumar", name: "Gaurav Kumar", position: "SLCR, IIT (BHU)", photo: "gaurav.jpg" },
+  { key: "adarsh-tiwari", name: "Adarsh Tiwari", position: "Research Scholar, IIT (BHU)", photo: "Adarsh.jpg" },
+  { key: "anushika-kumari", name: "Anushika Kumari", position: "Research Scholar, IIT (BHU)", photo: "Anushika.jpg" },
+];
+
+export const organizingCrew: readonly TeamMember[] = [
+  { key: "amrish-kumar", name: "Amrish Kumar", position: "Research Scholar, IIT (BHU)", photo: "Amrish.jpg" },
+  { key: "pooja-yadav", name: "Pooja Yadav", position: "Research Scholar, IIT (BHU)", photo: "pooja.jpg" },
+  { key: "omkaran", name: "Omkaran", position: "Research Scholar, IIT (BHU)", photo: "Omkaran.jpg" },
 ];
 
 type Entry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online" | "Offline"];
