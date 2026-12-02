@@ -4,7 +4,7 @@ import ScrollMotion from "./scroll-motion";
 import Schedule from "./schedule";
 import ThemeToggle from "./theme-toggle";
 import MobileMenu from "./mobile-menu";
-import { committee, event, speakers } from "./event";
+import { committee, event, organizingCrew, speakers } from "./event";
 
 const partners = [
   ["denmark", "Embassy of Denmark, New Delhi", 165, 48],
@@ -190,6 +190,35 @@ export default function Home() {
                 ))}</ul>
               </article>)}
             </div>
+          </div>
+        </section>
+
+        <section className="section container organizing-crew" id="organizing-crew">
+          <header className="section-heading" data-reveal><h2>Organizing crew</h2></header>
+          <div className="organizing-crew-grid">
+            {organizingCrew.map(({ name, position, photo, email, phone }) => (
+              <article className="organizing-crew-card" key={name} data-reveal>
+                <div className="organizing-crew-photo">
+                  <Image src={`/Organising%20crew/${photo}`} alt="" width={400} height={333} />
+                </div>
+                <div className="organizing-crew-info">
+                  <h3>{name}</h3>
+                  <p>{position}</p>
+                  {email && (
+                    <a className="organizing-crew-contact" href={`mailto:${email}`}>
+                      <span className="organizing-crew-contact-label">Email</span>
+                      <span className="organizing-crew-contact-value">{email}</span>
+                    </a>
+                  )}
+                  {phone && (
+                    <a className="organizing-crew-contact" href={`tel:${phone.replace(/\s/g, "")}`}>
+                      <span className="organizing-crew-contact-label">Phone</span>
+                      <span className="organizing-crew-contact-value">{phone}</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

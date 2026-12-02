@@ -56,6 +56,18 @@ export const committee = [
   ] },
 ] as const;
 
+type CrewMember = { name: string; position: string; photo: string; email?: string; phone?: string };
+
+export const organizingCrew: readonly CrewMember[] = [
+  { name: "Chandan Singh", position: "Senior Project Manager, SLCR", photo: "chandan.jpg" },
+  { name: "Gaurav Kumar", position: "SLCR, IIT (BHU)", photo: "gaurav.jpg", email: "Gaurav.saf.civ26@itbhu.ac.in", phone: "+91 8709393673" },
+  { name: "Adarsh Tiwari", position: "Research Scholar, IIT (BHU)", photo: "Adarsh.jpg", email: "adarsh.civ25@itbhu.ac.in", phone: "8887575159" },
+  { name: "Anushika Kumari", position: "Research Scholar, IIT (BHU)", photo: "Anushika.jpg", email: "anushikhakumari.rs.civ25@iitbhu.ac.in", phone: "+91 70701 82871" },
+  { name: "Amrish Kumar", position: "Research Scholar, IIT (BHU)", photo: "Amrish.jpg", email: "amrishkumar.civ25@itbhu.ac.in", phone: "+91 8858527444" },
+  { name: "Pooja Yadav", position: "Research Scholar, IIT (BHU)", photo: "pooja.jpg", email: "poojayadav.civ25@itbhu.ac.in", phone: "+91 9415490953" },
+  { name: "Omkaran", position: "Research Scholar, IIT (BHU)", photo: "Omkaran.jpg", email: "omkaran.civ25@iitbhu.ac.in", phone: "6306343178" },
+];
+
 type Entry = readonly [time: string, title: string, byline?: string, sessionMode?: "Online" | "Offline"];
 type Group = { title: string; label: string; entries: readonly Entry[] };
 type ProgrammeItem = Group | { entry: Entry };
