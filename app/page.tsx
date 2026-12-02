@@ -23,9 +23,27 @@ const themes = [
 ] as const;
 
 const materials = [
-  ["programme", "Programme schedule", "Day-by-day session timings and lecture titles"],
-  ["brochure", "Event brochure", "Symposium information and invited speakers"],
+  ["programme", "Download schedule", "Day-by-day session timings and lecture titles"],
+  ["brochure", "Download brochure", "Symposium information and invited speakers"],
 ] as const;
+
+const speakerCardFiles: Partial<Record<(typeof speakers)[number][0], string>> = {
+  "jorg-rinklebe": "Prof. Jorg Rinklebe_Speaker Card.pdf",
+  "siddhartha-roy": "Prof. Siddhartha Roy_Speaker Card.pdf",
+  "alon-shepon": "Prof. Alon Shepon_Speaker Card.pdf",
+  "jesper-pedersen": "Jesper Skov Bjergsted Pedersen_Speaker_Card.pdf",
+  "maliha-ashraf": "Dr. Maliha Ashraf_Speaker Card.pdf",
+  "santosh-thampi": "Dr. Santosh G. Thampi_Speaker Card.pdf",
+  "sb-dwivedi": "Dr. Shyam Bihari Dwivedi_Speaker Card.pdf",
+  "v-srinivasan": "Dr. Venkatraman Srinivasan_Speaker Card.pdf",
+  "ysr-rao": "Dr. Yellamelli Ramji Satyaji Rao_Speaker Card.pdf",
+  "rs-singh": "Dr. Ram Sharan Singh_Speaker Card.pdf",
+  "purnendu-bose": "Dr. Purnendu Bose_Speaker Card.pdf",
+  "bhaskar-deka": "Dr. Bhaskar Jyoti Deka_Speaker Card.pdf",
+  "akash-tiwari": "Dr. Akash Tiwari_Speaker Card.pdf",
+  "shushobhit-chaudhary": "Dr. Shushobhit Chaudhary_Speaker Card.pdf",
+  "swatantra-singh": "Prof. Swatantra Pratap Singh.pdf",
+};
 
 function RegistrationLink({ className = "button", children = "Register now" }: { className?: string; children?: string }) {
   return <a className={className} href={event.registration} target="_blank" rel="noreferrer">{children}</a>;
@@ -140,12 +158,24 @@ export default function Home() {
             <p>Researchers and practitioners from six countries.</p>
           </header>
           <div className="speakers-grid">
-            {speakers.map(([key, name, institution, country, sessionMode]) => (
-              <article className="speaker-card" key={key} data-reveal>
-                <div className={`speaker-photo portrait-${key}`}><Image src={`/people/${key}.webp`} alt="" width={400} height={333} /></div>
-                <div className="speaker-info"><p className="country">{country}<span className={`session-mode session-mode-${(sessionMode || "Offline").toLowerCase()}`}>{sessionMode || "Offline"}</span></p><h3>{name}</h3><p>{institution}</p></div>
-              </article>
-            ))}
+            {speakers.map(([key, name, institution, country, sessionMode]) => {
+              const speakerCard = speakerCardFiles[key];
+              return (
+                <article className="speaker-card" key={key} data-reveal>
+                  <div className={`speaker-photo portrait-${key}`}><Image src={`/people/${key}.webp`} alt="" width={400} height={333} /></div>
+                  <div className="speaker-info">
+                    <p className="country">{country}<span className={`session-mode session-mode-${(sessionMode || "Offline").toLowerCase()}`}>{sessionMode || "Offline"}</span></p>
+                    <h3>{name}</h3>
+                    <p>{institution}</p>
+                    {speakerCard && (
+                      <a className="speaker-card-pdf" href={`/Speaker%20Card/${encodeURIComponent(speakerCard)}`} target="_blank" rel="noreferrer" aria-label={`View ${name}'s speaker card PDF`}>
+                        <span>View speaker card</span><span className="speaker-card-pdf-badge" aria-hidden="true">PDF</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -197,7 +227,7 @@ export default function Home() {
             <h2 data-reveal>Event documents</h2>
             <div className="materials-grid">
               {materials.map(([file, title, description]) => (
-                <a className="material-card" key={file} href={`/documents/${file}.pdf`} target="_blank" rel="noreferrer" data-reveal>
+                <a className="material-card" key={file} href={`/documents/${file}.pdf`} download={`${file}.pdf`} aria-label={`${title} PDF`} data-reveal>
                   <span className="pdf-label" aria-hidden="true">PDF</span><span><strong>{title}</strong><small>{description}</small></span>
                 </a>
               ))}

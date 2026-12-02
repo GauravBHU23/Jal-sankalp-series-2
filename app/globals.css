@@ -139,6 +139,9 @@ h3 { line-height: 1.25; }
 .speaker-info h3 { font-size: 1rem; margin-block: .2rem .15rem; overflow-wrap: anywhere; }
 .speaker-info p { color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .speaker-info .country { color: var(--teal); font-weight: 750; }
+.speaker-card-pdf { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 40px; margin-top: .7rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; color: var(--teal); font-size: .8rem; font-weight: 750; line-height: 1.2; text-decoration: none; transition: background-color .2s, border-color .2s; }
+.speaker-card-pdf:hover { border-color: var(--teal); background: var(--pale); }
+.speaker-card-pdf-badge { flex: 0 0 auto; padding: .2rem .38rem; border-radius: 4px; background: var(--pale); font-size: .64rem; letter-spacing: .04em; }
 .committee-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
 .committee-card { padding: 1rem; border: 1px solid var(--line); background: white; border-radius: 8px; }
 .committee-card h3 { font-size: 1rem; color: var(--teal); border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
