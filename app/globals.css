@@ -1450,9 +1450,91 @@ body { transition: background-color .25s ease, color .25s ease; }
 .certificate-page-main .certificate-attendance-notice { max-width: 900px; }
 .certificate-page-main .certificate-attendance-notice .attendance-marquee-track { animation: certificate-notice-scroll 38s linear infinite; animation-play-state: running; }
 .certificate-page-main .certificate-attendance-notice .attendance-marquee-track span[aria-hidden="true"] { display: inline-flex; }
+@media (max-width: 600px) {
+  .certificate-page-topbar .certificate-simple-nav { gap: .4rem; }
+  .certificate-page-topbar .certificate-simple-nav .brand { min-width: 0; flex: 1 1 auto; }
+  .certificate-page-topbar .certificate-back { min-height: 36px; flex: 0 0 auto; padding-inline: .68rem; font-size: .74rem; white-space: nowrap; }
+  .certificate-page-main .certificate-attendance-notice { flex-direction: column; align-items: flex-start; gap: .45rem; padding: .65rem .7rem; }
+  .certificate-page-main .certificate-attendance-notice > strong { align-self: flex-start; }
+  .certificate-page-main .certificate-attendance-notice .attendance-marquee { width: 100%; flex: 0 0 auto; flex-basis: auto; }
+  .certificate-page-main .certificate-attendance-notice .attendance-marquee-track span { font-size: .88rem; }
+  .certificate-coming-card { padding: 1.25rem .9rem; border-radius: 16px; }
+  .certificate-page-icon { width: 60px; height: 60px; margin-bottom: 1rem; border-radius: 16px; }
+  .certificate-page-icon svg { width: 34px; height: 34px; }
+  .certificate-coming-card h1 { max-width: 100%; font-size: clamp(1.8rem, 8vw, 2.35rem); line-height: 1.05; }
+  .certificate-page-lede, .certificate-page-note { font-size: .95rem; line-height: 1.55; }
+  .certificate-return-button { width: 100%; min-height: 46px; }
+}
+@media (max-width: 360px) {
+  .certificate-page-topbar .certificate-simple-nav .brand { gap: .3rem; font-size: .7rem; }
+  .certificate-page-topbar .certificate-simple-nav .brand small { font-size: .46rem; }
+  .certificate-page-topbar .certificate-back { padding-inline: .5rem; font-size: .68rem; }
+}
+.certificate-page-main { display: block; width: 100%; max-width: 100%; overflow-x: clip; }
+.certificate-page-main .certificate-coming-soon { display: block; width: calc(100% - 2.5rem); max-width: 900px; min-width: 0; margin-inline: auto; }
+.certificate-page-main .certificate-coming-card { width: 100%; max-width: 720px; min-width: 0; margin-inline: auto; }
+.certificate-page-main .certificate-attendance-notice { width: 100%; min-width: 0; box-sizing: border-box; }
+.certificate-page-main .certificate-attendance-notice .attendance-marquee { min-width: 0; max-width: 100%; }
+@media (max-width: 600px) {
+  .certificate-page-topbar .certificate-simple-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: calc(100% - 1.25rem); }
+  .certificate-page-main .certificate-coming-soon { width: calc(100% - 1.25rem); }
+}
+@media (max-width: 600px) {
+  .certificate-page-topbar .certificate-simple-nav,
+  .certificate-page-topbar .topbar .container.nav { width: calc(100vw - 1.25rem); max-width: calc(100vw - 1.25rem); }
+  .certificate-page-main { width: 100vw; max-width: 100vw; }
+  .certificate-page-main .certificate-coming-soon { width: calc(100vw - 1.25rem); max-width: calc(100vw - 1.25rem); }
+  .certificate-page-main .certificate-attendance-notice,
+  .certificate-page-main .certificate-coming-card { width: 100%; max-width: 100%; min-width: 0; }
+  .certificate-coming-card h1 { overflow-wrap: anywhere; }
+}
 @keyframes certificate-notice-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 600px) {
   .certificate-page-main { padding-block: .9rem 2rem; }
   .certificate-page-main .certificate-coming-soon { width: calc(100% - 1.25rem); }
   .certificate-page-main .certificate-attendance-notice { margin-bottom: 1.1rem; }
+}
+
+/* Keep the coming-soon certificate page inside the mobile viewport. */
+@media (max-width: 600px) {
+  .certificate-page-topbar .certificate-simple-nav {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+    width: calc(100vw - 1.25rem) !important;
+    max-width: calc(100vw - 1.25rem) !important;
+    min-width: 0;
+    padding-inline: 0;
+  }
+  .certificate-page-topbar .certificate-simple-nav .brand {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .certificate-page-topbar .certificate-back { white-space: nowrap; }
+  .certificate-page-main {
+    display: block;
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-x: clip;
+  }
+  .certificate-page-main .certificate-coming-soon {
+    box-sizing: border-box;
+    width: calc(100vw - 1.25rem) !important;
+    max-width: 900px;
+    min-width: 0;
+    margin-inline: auto;
+  }
+  .certificate-page-main .certificate-attendance-notice,
+  .certificate-page-main .certificate-coming-card {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+  .certificate-coming-card h1,
+  .certificate-coming-card p { max-width: 100%; overflow-wrap: anywhere; }
+  .certificate-coming-card .certificate-return-button { width: 100%; }
+  .certificate-page-main .certificate-attendance-notice .attendance-marquee { overflow: hidden; }
 }
