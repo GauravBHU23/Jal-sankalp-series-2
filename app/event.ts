@@ -7,6 +7,8 @@ export const event = {
   venue: "Dev & Vardhana Lecture Hall Complex",
   campus: "IIT (BHU), Varanasi",
   registration: "https://forms.gle/MfKXasXbhE66E3kT9",
+  // Replace with your live Google Drive folder URL when the photo album is ready.
+  photosUrl: "https://drive.google.com/drive/folders/REPLACE_WITH_PHOTO_FOLDER_ID",
   directions: "https://www.google.com/maps/search/?api=1&query=Lecture+Theatre%2C+Dev+%26+Vardhana+Goswami+Lecture+Hall+Complex%2C+IIT+%28BHU%29+Varanasi&query_place_id=ChIJSyrB3X8xjjkRT6WzqW-C7c0",
   mapEmbed: "https://www.google.com/maps?hl=en&output=embed&q=25.25818032213453%2C82.99354042922239&z=18",
 };

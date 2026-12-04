@@ -4,6 +4,7 @@ import ScrollMotion from "./scroll-motion";
 import Schedule from "./schedule";
 import ThemeToggle from "./theme-toggle";
 import MobileMenu from "./mobile-menu";
+import PhotosLink from "./photos-link";
 import { adminTeam, committee, event, organizingCrew, organizingTeam, speakers } from "./event";
 
 const partners = [
@@ -67,7 +68,23 @@ export default function Home() {
             <span>BHU Jal Sankalp <small>IIT (BHU) Varanasi · 2026</small></span>
           </a>
           <MobileMenu />
-          <div className="nav-controls"><ThemeToggle /><RegistrationLink className="button button-nav" /></div>
+          <div className="nav-controls">
+            <PhotosLink className="nav-pill nav-pill-photos">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7a2 2 0 0 1 2-2h3l2-2h2l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+              <span className="nav-pill-label">Photos</span>
+            </PhotosLink>
+            <a className="nav-pill nav-pill-cert" href="/certificate-download">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" />
+              </svg>
+              <span className="nav-pill-label">Certificate</span>
+            </a>
+            <ThemeToggle />
+            <RegistrationLink className="button button-nav" />
+          </div>
         </div>
         <div className="reading-progress" aria-hidden="true" />
       </header>
@@ -87,12 +104,14 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <aside className="container attendance-notice" role="note" aria-label="Event photos will be available through a Google Drive link on this website. Download your certificate using the Download Certificate option on this website.">
+          <aside className="container attendance-notice" role="note" aria-label="Event photos will be available on Google Drive soon. Certificate downloads are coming soon while participant eligibility is being reviewed.">
             <strong aria-hidden="true">Important Note</strong>
             <div className="attendance-marquee" aria-hidden="true">
               <div className="attendance-marquee-track">
-                <span>Event photos will be available through a Google Drive link on this website. Download your certificate using the Download Certificate option on this website.</span>
-                <span aria-hidden="true">Event photos will be available through a Google Drive link on this website. Download your certificate using the Download Certificate option on this website.</span>
+                <span className="attendance-marquee-item">Event photos will be available on Google Drive soon.</span>
+                <span className="attendance-marquee-item">Certificate downloads are coming soon while participant eligibility is being reviewed.</span>
+                <span className="attendance-marquee-item" aria-hidden="true">Event photos will be available on Google Drive soon.</span>
+                <span className="attendance-marquee-item" aria-hidden="true">Certificate downloads are coming soon while participant eligibility is being reviewed.</span>
               </div>
             </div>
           </aside>
@@ -254,7 +273,15 @@ export default function Home() {
                 </a>
               </div>
             </figure>
-          </div>          <div className="materials">
+          </div>
+          <div className="materials">
+            <a className="certificate-status-link" href="/certificate-download">
+              <span className="certificate-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" /></svg>
+              </span>
+              <span className="certificate-status-copy"><strong>Certificate downloads</strong><small>Coming soon · Participant eligibility is being reviewed.</small></span>
+              <span className="certificate-status-action">View update <span aria-hidden="true">→</span></span>
+            </a>
             <h2 data-reveal>Event documents</h2>
             <div className="materials-grid">
               {materials.map(([file, title, description]) => (
@@ -290,8 +317,9 @@ export default function Home() {
             <nav className="footer-links" aria-label="Attendance links">
               <h2>Attend</h2>
               <RegistrationLink className="footer-text-link">Register</RegistrationLink>
+              <a href="/certificate-download">Certificate downloads</a>
+              <PhotosLink className="footer-text-link">Event Photos (Drive)</PhotosLink>
               <a href="#venue">Venue &amp; contact</a>
-              <a href="#venue">Event documents</a>
             </nav>
             <div className="footer-links footer-supporters">
               <h2>Supported by</h2>
