@@ -87,12 +87,12 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <aside className="container attendance-notice" role="note" aria-label="Important note. All participants registered for the workshop who plan to attend, please reply yes to the email you received.">
+          <aside className="container attendance-notice" role="note" aria-label="Event photos will be available through a Google Drive link on this website. Download your certificate using the Download Certificate option on this website.">
             <strong aria-hidden="true">Important Note</strong>
             <div className="attendance-marquee" aria-hidden="true">
               <div className="attendance-marquee-track">
-                <span>All participants registered for the workshop who plan to attend, please reply YES to the email you received.</span>
-                <span aria-hidden="true">All participants registered for the workshop who plan to attend, please reply YES to the email you received.</span>
+                <span>Event photos will be available through a Google Drive link on this website. Download your certificate using the Download Certificate option on this website.</span>
+                <span aria-hidden="true">Event photos will be available through a Google Drive link on this website. Download your certificate using the Download Certificate option on this website.</span>
               </div>
             </div>
           </aside>
