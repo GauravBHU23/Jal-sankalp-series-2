@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { applyTheme, getPreferredTheme } from "./theme-bootstrap";
+import { applyTheme } from "./theme-bootstrap";
 
 export default function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const isDark = getPreferredTheme() === "dark";
-    applyTheme(isDark ? "dark" : "light");
-    setDark(isDark);
+    setDark(document.documentElement.dataset.theme === "dark");
   }, []);
 
   function toggle() {

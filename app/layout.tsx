@@ -16,9 +16,14 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("jal-sankalp-theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;var theme=t==="dark"||(t!=="light"&&d)?"dark":"light";var r=document.documentElement;r.dataset.theme=theme;r.style.colorScheme=theme;}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <ThemeBootstrap />
         {children}

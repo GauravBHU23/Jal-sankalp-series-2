@@ -21,7 +21,16 @@ export function applyTheme(theme: Theme) {
 
 export default function ThemeBootstrap() {
   useEffect(() => {
-    applyTheme(getPreferredTheme());
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      try {
+        if (!window.localStorage.getItem("jal-sankalp-theme")) applyTheme(getPreferredTheme());
+      } catch {
+        applyTheme(getPreferredTheme());
+      }
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, []);
 
   return null;
