@@ -83,7 +83,7 @@ export default function Home() {
               <span className="nav-pill-label">Certificate</span>
             </a>
             <ThemeToggle />
-            <RegistrationLink className="button button-nav" />
+            <a className="button button-nav" href="/certificate-verify">Verify Certificate</a>
           </div>
         </div>
         <div className="reading-progress" aria-hidden="true" />

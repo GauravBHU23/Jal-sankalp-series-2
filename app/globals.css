@@ -1297,8 +1297,6 @@ body { transition: background-color .25s ease, color .25s ease; }
 .certificate-coming-card h1 { margin-bottom: 1rem; font-size: clamp(2rem, 5.8vw, 3.55rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.05; }
 .certificate-page-lede { max-width: 54ch; margin-inline: auto; color: var(--ink); font-size: clamp(1rem, 2vw, 1.16rem); line-height: 1.65; }
 .certificate-page-note { max-width: 56ch; margin: .8rem auto 0; color: var(--muted); font-size: .95rem; line-height: 1.65; }
-.certificate-page-note a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-.certificate-page-note a:hover { text-decoration-thickness: 2px; }
 .certificate-return-button { margin-top: 1.6rem; border-radius: 999px; background: var(--teal); color: #fff; }
 .certificate-return-button:hover { background: #0c5d52; }
 .certificate-verify-result { margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
@@ -1478,7 +1476,6 @@ body { transition: background-color .25s ease, color .25s ease; }
   .certificate-page-topbar .certificate-simple-nav { gap: .4rem; }
   .certificate-page-topbar .certificate-simple-nav .brand { min-width: 0; flex: 1 1 auto; }
   .certificate-page-topbar .certificate-back { min-height: 36px; flex: 0 0 auto; padding-inline: .68rem; font-size: .74rem; white-space: nowrap; }
-  .certificate-page-topbar .certificate-verify-link { display: none; }
   .certificate-page-main .certificate-attendance-notice { flex-direction: column; align-items: flex-start; gap: .45rem; padding: .65rem .7rem; }
   .certificate-page-main .certificate-attendance-notice > strong { align-self: flex-start; }
   .certificate-page-main .certificate-attendance-notice .attendance-marquee { width: 100%; flex: 0 0 auto; flex-basis: auto; }
