@@ -15,6 +15,7 @@ export default function CertificateVerifyPage() {
   const [valid, setValid] = useState(false);
   const [checked, setChecked] = useState(false);
   const [inputValue, setInputValue] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const id = (new URLSearchParams(window.location.search).get("id") ?? "").trim();
@@ -28,6 +29,12 @@ export default function CertificateVerifyPage() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const id = inputValue.trim();
+    if (!id) {
+      setError("Please enter your certificate number.");
+      setChecked(false);
+      return;
+    }
+    setError(null);
     setNumber(id.toUpperCase());
     setValid(checkCertificateNumber(id));
     setChecked(true);
@@ -69,6 +76,12 @@ export default function CertificateVerifyPage() {
                 Verify Certificate
               </button>
             </form>
+
+            {error && (
+              <p className="certificate-feedback certificate-error" role="alert">
+                {error}
+              </p>
+            )}
 
             {checked && (
               <div className="certificate-verify-result" aria-live="polite">
