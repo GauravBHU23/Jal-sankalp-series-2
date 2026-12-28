@@ -405,9 +405,9 @@ async function renderCertificate(canvas: HTMLCanvasElement, participant: Partici
 
   ctx.fillStyle = "#2a1b1b";
   drawRichCenteredParagraph(ctx, [
-    { text: "For participating in the ", bold: false },
-    { text: "2 days International Symposium on Water Resource Management and Environmental Sustainability", bold: true },
-    { text: " (SLCR Knowledge Colloquium – Series 2) organized by SLCR, IIT (BHU) Varanasi on December 3 – 4, 2026.", bold: false },
+    { text: "Participated in the Two-Day International Symposium on ", bold: false },
+    { text: "\u201CWater Resource Management and Environmental Sustainability\u201D", bold: true },
+    { text: ", held on December 3\u20134, 2026, organized by the Smart Laboratory on Clean Rivers (SLCR), IIT (BHU), Varanasi, under the SLCR Knowledge Colloquium Series \u2013 2.", bold: false },
   ], centerX, 5.98 * pptScaleY, 10.9 * pptScaleX, 0.31 * pptScaleY, 21 * pxPerPoint);
 
   const signatories = [
