@@ -13,6 +13,7 @@ export default function CertificateDownloadPage() {
             <span>BHU Jal Sankalp <small>IIT (BHU) Varanasi · 2026</small></span>
           </a>
           <div className="nav-controls">
+            <a className="button button-outline button-nav certificate-verify-link" href="/certificate-verify">Verify a Certificate</a>
             <ThemeToggle />
             <a className="button button-nav certificate-back" href="/">Back to event</a>
           </div>
@@ -53,6 +54,7 @@ export default function CertificateDownloadPage() {
           </section>
           <CertificateDownload />
           <p className="certificate-page-note">Certificates are issued only to participants who attended both symposium days, 3 and 4 December 2026. One-day attendance does not qualify.</p>
+          <p className="certificate-page-note">Already have a certificate? <a href="/certificate-verify">Verify its certificate number here.</a></p>
         </section>
       </main>
       <footer className="footer certificate-portal-footer">

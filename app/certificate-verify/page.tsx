@@ -1,20 +1,37 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { certificateNumberFor, findParticipantByCertificateNumber } from "../participants";
 import ThemeToggle from "../theme-toggle";
+
+function checkCertificateNumber(id: string) {
+  const participant = findParticipantByCertificateNumber(id);
+  return Boolean(participant && certificateNumberFor(participant) === id.toUpperCase().trim());
+}
 
 export default function CertificateVerifyPage() {
   const [number, setNumber] = useState("");
   const [valid, setValid] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [inputValue, setInputValue] = useState("");
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("id") ?? "";
-    const participant = findParticipantByCertificateNumber(id);
+    const id = (new URLSearchParams(window.location.search).get("id") ?? "").trim();
+    if (!id) return;
     setNumber(id.toUpperCase());
-    setValid(Boolean(participant && certificateNumberFor(participant) === id.toUpperCase()));
+    setInputValue(id.toUpperCase());
+    setValid(checkCertificateNumber(id));
+    setChecked(true);
   }, []);
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const id = inputValue.trim();
+    setNumber(id.toUpperCase());
+    setValid(checkCertificateNumber(id));
+    setChecked(true);
+  }
 
   return (
     <>
@@ -34,10 +51,34 @@ export default function CertificateVerifyPage() {
         <section className="certificate-coming-soon" aria-labelledby="certificate-verify-title">
           <div className="certificate-coming-card">
             <p className="eyebrow">Certificate verification</p>
-            <h1 id="certificate-verify-title">{valid ? "Certificate Verified" : "Certificate Not Found"}</h1>
-            <p className="certificate-page-lede">Certificate No. <strong>{number || "Not provided"}</strong></p>
-            <p className="certificate-page-note">{valid ? "This certificate number matches an official participant record for the SLCR Knowledge Colloquium, Series 2." : "This certificate number does not match an official participant record. Check the number printed on the certificate."}</p>
-            <a className="button certificate-return-button" href="/">Return to the event website</a>
+            <h1 id="certificate-verify-title">Verify a Certificate</h1>
+            <p className="certificate-page-note">Enter the certificate number printed on the certificate to check it against our official participant records.</p>
+
+            <form className="certificate-form" onSubmit={handleSubmit} noValidate>
+              <label>
+                Certificate Number
+                <input
+                  name="certificateNumber"
+                  placeholder="e.g. SLCR2-0001"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  required
+                />
+              </label>
+              <button className="button certificate-submit" type="submit">
+                Verify Certificate
+              </button>
+            </form>
+
+            {checked && (
+              <div className="certificate-verify-result" aria-live="polite">
+                <h2>{valid ? "Certificate Verified" : "Certificate Not Found"}</h2>
+                <p className="certificate-page-lede">Certificate No. <strong>{number || "Not provided"}</strong></p>
+                <p className="certificate-page-note">{valid ? "This certificate number matches an official participant record for the SLCR Knowledge Colloquium, Series 2." : "This certificate number does not match an official participant record. Check the number printed on the certificate."}</p>
+              </div>
+            )}
+
+            <a className="button button-outline certificate-return-button" href="/">Return to the event website</a>
           </div>
         </section>
       </main>
