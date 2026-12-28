@@ -2,14 +2,41 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { jsPDF } from "jspdf";
-import { participants, type ParticipantRecord } from "./participants";
+import QRCode from "qrcode";
+import { certificateNumberFor, participants, type ParticipantRecord } from "./participants";
 
 const CERT_WIDTH = 2400;
-const CERT_HEIGHT = 1350;
+const CERT_HEIGHT = 1428;
+const CERT_DESIGN_HEIGHT = 1428;
 const PLUM = "#5c214e";
 const DARK_PLUM = "#3d1334";
 const GOLD = "#c49a3a";
 const GOLD_DARK = "#9f7823";
+
+/**
+ * Google Apps Script web app URL that appends a row to the download-tracking
+ * Google Sheet. Set up per DOWNLOAD_TRACKING_SETUP.md; leave empty to disable logging.
+ */
+const DOWNLOAD_LOG_ENDPOINT = "";
+
+function logCertificateDownload(participant: ParticipantRecord, format: "pdf" | "png") {
+  if (!DOWNLOAD_LOG_ENDPOINT) return;
+  const payload = {
+    name: participant.name,
+    institution: participant.institution,
+    certificateNumber: certificateNumberFor(participant),
+    format,
+    downloadedAt: new Date().toISOString(),
+  };
+  fetch(DOWNLOAD_LOG_ENDPOINT, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+  }).catch(() => {
+    // Logging is best-effort; never block the participant's download on it.
+  });
+}
 
 /** Pure-JS SHA-256 so verification works identically across HTTPS, localhost, and LAN HTTP previews. */
 function sha256(message: string): string {
@@ -222,14 +249,14 @@ function drawSlcrSeal(ctx: CanvasRenderingContext2D, cx: number, cy: number) {
   ctx.lineWidth = 2.5;
   const drawRibbon = (dx: number, angle: number) => {
     ctx.save();
-    ctx.translate(cx + dx, cy + 44);
+    ctx.translate(cx + dx * 1.65, cy + 73);
     ctx.rotate(angle);
     ctx.beginPath();
-    ctx.moveTo(-14, 0);
-    ctx.lineTo(14, 0);
-    ctx.lineTo(14, 52);
-    ctx.lineTo(0, 38);
-    ctx.lineTo(-14, 52);
+    ctx.moveTo(-23, 0);
+    ctx.lineTo(23, 0);
+    ctx.lineTo(23, 86);
+    ctx.lineTo(0, 64);
+    ctx.lineTo(-23, 86);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
@@ -240,8 +267,8 @@ function drawSlcrSeal(ctx: CanvasRenderingContext2D, cx: number, cy: number) {
 
   // Starburst outer seal
   const spikes = 22;
-  const outerR = 54;
-  const innerR = 45;
+  const outerR = 75;
+  const innerR = 64;
   ctx.beginPath();
   for (let i = 0; i < spikes * 2; i++) {
     const r = i % 2 === 0 ? outerR : innerR;
@@ -258,9 +285,15 @@ function drawSlcrSeal(ctx: CanvasRenderingContext2D, cx: number, cy: number) {
   ctx.fillStyle = grad;
   ctx.fill();
 
+  ctx.beginPath();
+  ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+  ctx.strokeStyle = "#fff0ae";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
   // Inner circle
   ctx.beginPath();
-  ctx.arc(cx, cy, 35, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 46, 0, Math.PI * 2);
   ctx.fillStyle = PLUM;
   ctx.fill();
   ctx.strokeStyle = "#ebd07a";
@@ -270,148 +303,237 @@ function drawSlcrSeal(ctx: CanvasRenderingContext2D, cx: number, cy: number) {
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '800 20px "Segoe UI", Arial, sans-serif';
-  ctx.fillText("SLCR", cx, cy - 8);
-  ctx.font = '700 17px "Segoe UI", Arial, sans-serif';
-  ctx.fillText("2026", cx, cy + 14);
+  ctx.font = '800 25px "Segoe UI", Arial, sans-serif';
+  ctx.fillText("SLCR", cx, cy - 10);
+  ctx.font = '700 21px "Segoe UI", Arial, sans-serif';
+  ctx.fillText("2026", cx, cy + 18);
   ctx.restore();
 }
 
-async function renderCertificate(canvas: HTMLCanvasElement, participantName: string) {
+async function renderCertificate(canvas: HTMLCanvasElement, participant: ParticipantRecord, sample = false) {
   canvas.width = CERT_WIDTH;
   canvas.height = CERT_HEIGHT;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const [bgCampus, denmark, namami, bhu, emblem, slcr] = await Promise.all([
-    loadImage("/iit-campus.webp"),
-    loadImage("/partners/denmark.webp"),
-    loadImage("/partners/namami-gange.webp"),
-    loadImage("/partners/bhu.webp"),
-    loadImage("/series-emblem.png"),
-    loadImage("/partners/slcr.webp"),
+  const certificateNumber = certificateNumberFor(participant);
+  const verificationUrl = `https://jal-sankalp-series-2.vercel.app/certificate-verify/?id=${encodeURIComponent(certificateNumber)}`;
+  const [templateArt, qrImage, denmarkLogo, gangaLogo, iitbhuLogo, slcrEventLogo, slcrLogo, signAnuragOhri, signRahulSingh, signHarsimranKaur] = await Promise.all([
+    loadImage("/certificate-template-gold.jpg"),
+    QRCode.toDataURL(verificationUrl, { margin: 1, width: 240, errorCorrectionLevel: "H" })
+      .then(loadImage)
+      .catch(() => null),
+    loadImage("/certificate-logo-denmark.png"),
+    loadImage("/certificate-logo-ganga.png"),
+    loadImage("/certificate-logo-iitbhu.png"),
+    loadImage("/certificate-logo-slcr-event.png"),
+    loadImage("/certificate-logo-slcr.png"),
+    loadImage("/signature-anurag-ohri.png"),
+    loadImage("/signature-rahul-singh.png"),
+    loadImage("/signature-harsimran-kaur.png"),
   ]);
 
-  ctx.fillStyle = "#f2f5f7";
+  ctx.fillStyle = "#fff9e9";
   ctx.fillRect(0, 0, CERT_WIDTH, CERT_HEIGHT);
+  if (templateArt) ctx.drawImage(templateArt, 0, 0, CERT_WIDTH, CERT_HEIGHT);
 
-  if (bgCampus) {
+  // Use the original, separate logo artwork and positions from the supplied PPTX.
+  // Contain each image in its own frame so none of the marks are stretched.
+  const pptScaleX = CERT_WIDTH / 16.931;
+  const pptScaleY = CERT_HEIGHT / 10.069;
+  drawImageContained(ctx, denmarkLogo, 2.174 * pptScaleX, 0.943 * pptScaleY, 2.899 * pptScaleX, 0.739 * pptScaleY);
+  drawImageContained(ctx, gangaLogo, 5.535 * pptScaleX, 0.849 * pptScaleY, 1.349 * pptScaleX, 0.926 * pptScaleY);
+  drawImageContained(ctx, iitbhuLogo, 7.959 * pptScaleX, 0.849 * pptScaleY, 0.95 * pptScaleX, 0.926 * pptScaleY);
+  drawImageContained(ctx, slcrEventLogo, 9.833 * pptScaleX, 0.712 * pptScaleY, 1.199 * pptScaleX, 1.199 * pptScaleY);
+  drawImageContained(ctx, slcrLogo, 11.57 * pptScaleX, 0.955 * pptScaleY, 2.224 * pptScaleX, 0.713 * pptScaleY);
+  ctx.strokeStyle = "rgba(92, 33, 78, 0.72)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  [5.348, 7.372, 9.458, 11.432].forEach((x) => {
+    ctx.moveTo(x * pptScaleX, 0.85 * pptScaleY);
+    ctx.lineTo(x * pptScaleX, 1.787 * pptScaleY);
+  });
+  ctx.stroke();
+
+  const pxPerPoint = pptScaleX / 72;
+  const centerX = 8.4585 * pptScaleX;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#7a122b";
+  ctx.font = `700 ${84 * pxPerPoint}px Georgia, "Times New Roman", serif`;
+  ctx.fillText("CERTIFICATE", centerX, 2.83 * pptScaleY);
+
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(3.399 * pptScaleX, 3.561 * pptScaleY);
+  ctx.lineTo(5.498 * pptScaleX, 3.561 * pptScaleY);
+  ctx.moveTo(11.745 * pptScaleX, 3.561 * pptScaleY);
+  ctx.lineTo(13.657 * pptScaleX, 3.561 * pptScaleY);
+  ctx.stroke();
+  ctx.fillStyle = "#2a1b1b";
+  ctx.font = `400 ${22 * pxPerPoint}px Georgia, "Times New Roman", serif`;
+  drawTrackedCenterText(ctx, "OF PARTICIPATION", centerX, 3.59 * pptScaleY, 8);
+  ctx.textAlign = "center";
+  ctx.font = `italic 400 ${21 * pxPerPoint}px Georgia, "Times New Roman", serif`;
+  ctx.fillText("This certificate is presented to", centerX, 4.27 * pptScaleY);
+
+  let nameFontSize = 40 * pxPerPoint;
+  ctx.fillStyle = "#7a122b";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = `700 ${nameFontSize}px Georgia, "Times New Roman", serif`;
+  const maxNameWidth = 9.5 * pptScaleX;
+  while (ctx.measureText(participant.name).width > maxNameWidth && nameFontSize > 27 * pxPerPoint) {
+    nameFontSize -= 1;
+    ctx.font = `700 ${nameFontSize}px Georgia, "Times New Roman", serif`;
+  }
+  ctx.fillText(participant.name, centerX, 4.91 * pptScaleY);
+
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(3.698 * pptScaleX, 5.348 * pptScaleY);
+  ctx.lineTo(13.219 * pptScaleX, 5.348 * pptScaleY);
+  ctx.stroke();
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.arc(3.698 * pptScaleX, 5.348 * pptScaleY, 8, 0, Math.PI * 2);
+  ctx.arc(13.219 * pptScaleX, 5.348 * pptScaleY, 8, 0, Math.PI * 2);
+  ctx.fill();
+  drawDiamond(ctx, centerX, 5.348 * pptScaleY, 14, PLUM, "#fff0c2");
+
+  ctx.fillStyle = "#2a1b1b";
+  drawRichCenteredParagraph(ctx, [
+    { text: "For participating in the ", bold: false },
+    { text: "2 days International Symposium on Water Resource Management and Environmental Sustainability", bold: true },
+    { text: " (SLCR Knowledge Colloquium – Series 2) organized by SLCR, IIT (BHU) Varanasi on December 3 – 4, 2026.", bold: false },
+  ], centerX, 5.98 * pptScaleY, 10.9 * pptScaleX, 0.31 * pptScaleY, 21 * pxPerPoint);
+
+  const signatories = [
+    { x: 2.7495, name: "Prof. ANURAG OHRI", role: ["CONVENOR", "SLCR", "IIT (BHU) VARANASI"], signature: signAnuragOhri },
+    { x: 7.3715, name: "Dr. HARSIMRAN KAUR", role: ["ORGANIZING SECRETARY", "PI (SLCR)", "IIT (BHU) VARANASI"], signature: signHarsimranKaur },
+    { x: 12.194, name: "Dr. RAHUL SINGH", role: ["ORGANIZING SECRETARY", "SLCR", "IIT (BHU) VARANASI"], signature: signRahulSingh },
+  ];
+  signatories.forEach(({ x, name, role, signature }) => {
+    const sx = x * pptScaleX;
+    const lineY = 8.021 * pptScaleY;
+
+    if (signature && signature.naturalWidth && signature.naturalHeight) {
+      const maxSigWidth = 2.5 * pptScaleX;
+      const maxSigHeight = 0.62 * pptScaleY;
+      const scale = Math.min(maxSigWidth / signature.naturalWidth, maxSigHeight / signature.naturalHeight);
+      const sigW = signature.naturalWidth * scale;
+      const sigH = signature.naturalHeight * scale;
+      ctx.drawImage(signature, sx - sigW / 2, lineY - sigH - 4, sigW, sigH);
+    }
+
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo((x - 1.6245) * pptScaleX, lineY);
+    ctx.lineTo((x + 1.6245) * pptScaleX, lineY);
+    ctx.stroke();
+    ctx.fillStyle = "#2a1b1b";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${15 * pxPerPoint}px Georgia, "Times New Roman", serif`;
+    ctx.fillText(name, sx, 8.22 * pptScaleY);
+    ctx.font = `400 ${13 * pxPerPoint}px Georgia, "Times New Roman", serif`;
+    role.forEach((line, index) => ctx.fillText(line, sx, (8.42 + index * 0.18) * pptScaleY));
+  });
+
+  const idCenterX = (13.831 + 2.674 / 2) * pptScaleX;
+  const idCenterY = (0.525 + 0.412 / 2) * pptScaleY;
+  const badge = { x: 13.79 * pptScaleX, y: 0.505 * pptScaleY, width: 2.74 * pptScaleX, height: 0.455 * pptScaleY };
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(badge.x, badge.y, badge.width, badge.height, badge.height / 2);
+  ctx.fillStyle = "#790f2b";
+  ctx.fill();
+  ctx.strokeStyle = "#d2a33e";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.restore();
+  const maxIdWidth = 2.2 * pptScaleX;
+  let idFontSize = 8 * pxPerPoint;
+  ctx.fillStyle = "#f6e3b0";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `700 ${idFontSize}px Georgia, "Times New Roman", serif`;
+  const idText = `Certificate No. : ${certificateNumber}`;
+  while (ctx.measureText(idText).width > maxIdWidth && idFontSize > 6.5 * pxPerPoint) {
+    idFontSize -= 0.25 * pxPerPoint;
+    ctx.font = `700 ${idFontSize}px Georgia, "Times New Roman", serif`;
+  }
+  ctx.fillText(idText, idCenterX, idCenterY, maxIdWidth);
+
+  if (qrImage) {
+    const panel = { x: 14.22, y: 1.15, width: 1.9, height: 2.15 };
+    const px = panel.x * pptScaleX;
+    const py = panel.y * pptScaleY;
+    const pw = panel.width * pptScaleX;
+    const ph = panel.height * pptScaleY;
     ctx.save();
-    ctx.globalAlpha = 0.2;
-    const scale = Math.max(CERT_WIDTH / bgCampus.naturalWidth, CERT_HEIGHT / bgCampus.naturalHeight);
-    const drawW = bgCampus.naturalWidth * scale;
-    const drawH = bgCampus.naturalHeight * scale;
-    ctx.drawImage(bgCampus, (CERT_WIDTH - drawW) / 2, (CERT_HEIGHT - drawH) / 2, drawW, drawH);
+    ctx.fillStyle = "#fffdf7";
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 1.25 * pxPerPoint;
+    ctx.fillRect(px, py, pw, ph);
+    ctx.strokeRect(px, py, pw, ph);
+    const qrSide = 1.55 * pptScaleX;
+    ctx.drawImage(qrImage, (panel.x + (panel.width - 1.55) / 2) * pptScaleX, 1.24 * pptScaleY, qrSide, qrSide);
+    ctx.fillStyle = PLUM;
+    ctx.font = `700 ${8.5 * pxPerPoint}px Georgia, "Times New Roman", serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("Scan to Verify", (panel.x + panel.width / 2) * pptScaleX, 3.17 * pptScaleY);
     ctx.restore();
   }
 
-  const wash = ctx.createLinearGradient(0, 0, 0, CERT_HEIGHT);
-  wash.addColorStop(0, "rgba(247, 250, 252, 0.72)");
-  wash.addColorStop(0.5, "rgba(244, 248, 250, 0.45)");
-  wash.addColorStop(1, "rgba(244, 247, 249, 0.62)");
-  ctx.fillStyle = wash;
-  ctx.fillRect(0, 0, CERT_WIDTH, CERT_HEIGHT);
-
-  ctx.strokeStyle = "#593b55";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(56, 50, CERT_WIDTH - 112, CERT_HEIGHT - 100);
-  ctx.strokeStyle = GOLD;
-  ctx.lineWidth = 5;
-  ctx.strokeRect(72, 66, CERT_WIDTH - 144, CERT_HEIGHT - 132);
-
-  const corners = [
-    [72, 66],
-    [CERT_WIDTH - 72, 66],
-    [72, CERT_HEIGHT - 66],
-    [CERT_WIDTH - 72, CERT_HEIGHT - 66],
-  ];
-  for (const [cx, cy] of corners) {
-    drawDiamond(ctx, cx, cy, 13, "#7c4767", GOLD);
-  }
-
-  drawImageContained(ctx, denmark, 245, 118, 420, 132);
-  drawImageContained(ctx, namami, 765, 112, 235, 145);
-  drawImageContained(ctx, bhu, 1110, 108, 175, 162);
-  drawImageContained(ctx, emblem, 1425, 108, 175, 162);
-  drawImageContained(ctx, slcr, 1720, 118, 370, 138);
-
-  ctx.fillStyle = PLUM;
-  ctx.textBaseline = "alphabetic";
-  ctx.font = '700 124px Georgia, "Times New Roman", serif';
-  drawTrackedCenterText(ctx, "CERTIFICATE", CERT_WIDTH / 2, 435, 18);
-  ctx.font = '600 40px "Segoe UI", Arial, sans-serif';
-  drawTrackedCenterText(ctx, "OF PARTICIPATION", CERT_WIDTH / 2, 502, 16);
-  ctx.font = '500 36px "Segoe UI", Arial, sans-serif';
-  ctx.textAlign = "center";
-  ctx.fillText("This certificate is presented to", CERT_WIDTH / 2, 594);
-
-  let nameFontSize = 74;
-  ctx.font = "700 " + nameFontSize + 'px Georgia, "Times New Roman", serif';
-  while (ctx.measureText(participantName).width > 1520 && nameFontSize > 44) {
-    nameFontSize -= 2;
-    ctx.font = "700 " + nameFontSize + 'px Georgia, "Times New Roman", serif';
-  }
-  ctx.fillStyle = DARK_PLUM;
-  ctx.textAlign = "center";
-  ctx.fillText(participantName, CERT_WIDTH / 2, 684);
-
-  ctx.strokeStyle = GOLD;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(590, 714);
-  ctx.lineTo(1810, 714);
-  ctx.stroke();
-  ctx.fillStyle = GOLD;
-  for (const dotX of [590, 1810]) {
-    ctx.beginPath();
-    ctx.arc(dotX, 714, 12, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  drawDiamond(ctx, CERT_WIDTH / 2, 714, 14, PLUM);
-
-  ctx.fillStyle = PLUM;
-  drawRichCenteredParagraph(
-    ctx,
-    [
-      { text: "For participating in the ", bold: false },
-      {
-        text: "2-days International Symposium on Water Resource Management and Environmental Sustainability",
-        bold: true,
-      },
-      {
-        text: " (SLCR Knowledge Colloquium \u2013 Series 2) organized by SLCR, IIT (BHU) Varanasi on December 3 \u2013 4, 2026.",
-        bold: false,
-      },
-    ],
-    CERT_WIDTH / 2,
-    804,
-    1440,
-    54,
-    37,
-  );
-
-  const signatories = [
-    { x: 420, name: "DR. RAHUL SINGH", lines: ["ORGANIZING SECRETARY", "SLCR", "IIT (BHU) VARANASI"] },
-    { x: 1045, name: "DR. HARSIMRAN KAUR", lines: ["CO-ORDINATOR", "SLCR", "IIT (BHU) VARANASI"] },
-    { x: 1675, name: "PROF. ANURAG OHRI", lines: ["CONVENOR", "SLCR", "IIT (BHU) VARANASI"] },
-  ];
-  for (const sig of signatories) {
-    ctx.strokeStyle = GOLD;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(sig.x - 200, 1118);
-    ctx.lineTo(sig.x + 200, 1118);
-    ctx.stroke();
-    ctx.fillStyle = PLUM;
+  if (sample) {
+    ctx.save();
+    ctx.translate(CERT_WIDTH * 0.78, CERT_HEIGHT * 0.78);
+    ctx.rotate(-Math.PI / 7);
+    ctx.font = '900 42px "Segoe UI", Arial, sans-serif';
     ctx.textAlign = "center";
-    ctx.font = '700 25px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(sig.name, sig.x, 1152);
-    sig.lines.forEach((line, idx) => {
-      ctx.fillText(line, sig.x, 1184 + idx * 30);
-    });
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(123, 20, 37, 0.72)";
+    ctx.strokeStyle = "rgba(196, 154, 58, 0.9)";
+    ctx.lineWidth = 3;
+    ctx.strokeText("SAMPLE", 0, 0);
+    ctx.fillText("SAMPLE", 0, 0);
+    ctx.restore();
   }
-  drawSlcrSeal(ctx, 2075, 1152);
 }
+const SAMPLE_PARTICIPANT: ParticipantRecord = {
+  emailHash: "0000000000000000000000000000000000000000000000000000000000000000",
+  name: "Gaurav Kumar",
+  institution: "IIT (BHU) Varanasi",
+};
+
+export function CertificateSamplePreview() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    setReady(false);
+    renderCertificate(canvas, SAMPLE_PARTICIPANT, true)
+      .then(() => setReady(true))
+      .catch((error) => console.error("Unable to render certificate sample preview.", error));
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="certificate-sample-canvas"
+      style={{ visibility: ready ? "visible" : "hidden" }}
+      aria-label="Illustrative sample certificate with the final certificate layout"
+    />
+  );
+}
+
 export default function CertificateDownload() {
   const [nameInput, setNameInput] = useState("");
   const [emailInput, setEmailInput] = useState("");
@@ -424,7 +546,7 @@ export default function CertificateDownload() {
     if (!verified || !canvasRef.current) return;
     let active = true;
     setRendering(true);
-    renderCertificate(canvasRef.current, verified.name).finally(() => {
+    renderCertificate(canvasRef.current, verified).finally(() => {
       if (active) setRendering(false);
     });
     return () => {
@@ -471,7 +593,7 @@ export default function CertificateDownload() {
 
   async function handleDownloadPdf() {
     if (!verified || !canvasRef.current) return;
-    if (rendering) await renderCertificate(canvasRef.current, verified.name);
+    if (rendering) await renderCertificate(canvasRef.current, verified);
     const imgData = canvasRef.current.toDataURL("image/jpeg", 0.96);
     const pdf = new jsPDF({
       orientation: "landscape",
@@ -481,16 +603,18 @@ export default function CertificateDownload() {
     });
     pdf.addImage(imgData, "JPEG", 0, 0, CERT_WIDTH, CERT_HEIGHT);
     pdf.save(getSafeFilename("pdf"));
+    logCertificateDownload(verified, "pdf");
   }
 
   async function handleDownloadPng() {
     if (!verified || !canvasRef.current) return;
-    if (rendering) await renderCertificate(canvasRef.current, verified.name);
+    if (rendering) await renderCertificate(canvasRef.current, verified);
     const url = canvasRef.current.toDataURL("image/png");
     const link = document.createElement("a");
     link.href = url;
     link.download = getSafeFilename("png");
     link.click();
+    logCertificateDownload(verified, "png");
   }
 
   return (
@@ -544,6 +668,7 @@ export default function CertificateDownload() {
             <div className="certificate-verified-meta">
               <span className="certificate-badge">Verified Participant</span>
               <strong>{verified.name}</strong>
+              <small>Certificate No. {certificateNumberFor(verified)}</small>
               {verified.institution && <small>{verified.institution}</small>}
             </div>
             <div className="certificate-actions">

@@ -64,7 +64,7 @@ export default function Home() {
       <header className="topbar">
         <div className="container nav">
           <a className="brand" href="#home" aria-label="BHU Jal Sankalp home">
-            <span className="brand-mark"><Image src="/series-emblem.png" alt="" width={40} height={40} /></span>
+            <span className="brand-mark"><Image src="/series-emblem.png" alt="" width={40} height={40} loading="eager" /></span>
             <span>BHU Jal Sankalp <small>IIT (BHU) Varanasi · 2026</small></span>
           </a>
           <MobileMenu />
@@ -104,14 +104,14 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <aside className="container attendance-notice" role="note" aria-label="Event photos will be available on Google Drive soon. Certificate downloads are coming soon while participant eligibility is being reviewed.">
+          <aside className="container attendance-notice" role="note" aria-label="Event photos and certificates are now available to download.">
             <strong aria-hidden="true">Important Note</strong>
             <div className="attendance-marquee" aria-hidden="true">
               <div className="attendance-marquee-track">
-                <span className="attendance-marquee-item">Event photos will be available on Google Drive soon.</span>
-                <span className="attendance-marquee-item">Certificate downloads are coming soon while participant eligibility is being reviewed.</span>
-                <span className="attendance-marquee-item" aria-hidden="true">Event photos will be available on Google Drive soon.</span>
-                <span className="attendance-marquee-item" aria-hidden="true">Certificate downloads are coming soon while participant eligibility is being reviewed.</span>
+                <span className="attendance-marquee-item">Event photos are now live on Google Drive.</span>
+                <span className="attendance-marquee-item">Certificates are now available to download.</span>
+                <span className="attendance-marquee-item" aria-hidden="true">Event photos are now live on Google Drive.</span>
+                <span className="attendance-marquee-item" aria-hidden="true">Certificates are now available to download.</span>
               </div>
             </div>
           </aside>
@@ -279,8 +279,8 @@ export default function Home() {
               <span className="certificate-status-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" /></svg>
               </span>
-              <span className="certificate-status-copy"><strong>Certificate downloads</strong><small>Coming soon · Participant eligibility is being reviewed.</small></span>
-              <span className="certificate-status-action">View update <span aria-hidden="true">→</span></span>
+              <span className="certificate-status-copy"><strong>Certificate downloads</strong><small>Now available · Verify your details to download.</small></span>
+              <span className="certificate-status-action">Download now <span aria-hidden="true">→</span></span>
             </a>
             <h2 data-reveal>Event documents</h2>
             <div className="materials-grid">

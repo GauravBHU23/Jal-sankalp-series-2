@@ -932,3 +932,16 @@ export const participants: readonly ParticipantRecord[] = [
     "institution": "IIT (BHU) Varanasi"
   }
 ] as const;
+
+// Stable, collision-resistant public reference derived from the private registration hash.
+export function certificateNumberFor(participant: ParticipantRecord): string {
+  if (participant.emailHash === "9c10ac2da1b76f93e119a170cd5a4c32a0eb641be89f0c2124f3a215f43df34f") {
+    return "SLCR-2026-0473";
+  }
+  return `SLCR26-${participant.emailHash.slice(0, 12).toUpperCase()}`;
+}
+
+export function findParticipantByCertificateNumber(certificateNumber: string): ParticipantRecord | undefined {
+  const normalized = certificateNumber.trim().toUpperCase();
+  return participants.find((participant) => certificateNumberFor(participant) === normalized);
+}

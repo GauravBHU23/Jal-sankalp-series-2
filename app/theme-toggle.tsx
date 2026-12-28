@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { applyTheme, getPreferredTheme } from "./theme-bootstrap";
 
 export default function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const isDark = document.documentElement.dataset.theme === "dark";
-    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    const isDark = getPreferredTheme() === "dark";
+    applyTheme(isDark ? "dark" : "light");
     setDark(isDark);
   }, []);
 
@@ -15,8 +16,7 @@ export default function ThemeToggle() {
     const root = document.documentElement;
     const nextDark = root.dataset.theme !== "dark";
     const nextTheme = nextDark ? "dark" : "light";
-    root.dataset.theme = nextTheme;
-    root.style.colorScheme = nextTheme;
+    applyTheme(nextTheme);
     try { window.localStorage.setItem("jal-sankalp-theme", nextTheme); } catch { /* Keep the current page theme even without storage. */ }
     setDark(nextDark);
   }
